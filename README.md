@@ -14,6 +14,8 @@
 
 </div>
 
+> 🦖 **做一个有思考的奶龙**
+>
 > 🎓 **华东师范大学 · 人工智能硕士在读**（2026.09 –）
 >
 > 💼 **字节跳动 · 国际化广告与交易部门** — 大数据开发实习生（2026.11 –）｜ TikTok 广告转化归因算法与数据链路优化
@@ -118,6 +120,8 @@
 
 </div>
 
+> 🦖 **Be a thinking Nailong** · *做一个有思考的奶龙*
+>
 > 🎓 **M.S. in Artificial Intelligence** · East China Normal University (2026.09 –)
 >
 > 💼 **Big Data Development Intern** · ByteDance, International Ads & Transactions (2026.11 –) — TikTok Ads conversion attribution & data pipelines
