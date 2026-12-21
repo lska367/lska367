@@ -65,12 +65,12 @@ CONTENT = {
                     ("254万+", "单日请求量 · 生产实测", True),
                     ("569 QPS", "入口实测峰值 · 400M 双活", True),
                     ("230+ GB", "单日媒体分发 · COS+CDN", False),
-                    ("-44.3%", "海外降本 · 国内 -39%", False),
+                    ("1.8–2.7s", "跨境拉取 p50 · 原 17s", False),
                 ],
                 "bullets": [
-                    ("双轨云架构", "国内双活 LB + 高可用 K3s + 纯 COS/CDN；海外 AWS Go CDK 编排多环境隔离栈"),
-                    ("高并发网关与交付", "Go 多协议网关（36+ 上游）、Redis 缓存/锁降级治理、Forgejo 沙箱 CI 与 Agent 审校"),
-                    ("形式化验证与全栈", "Lean 4 机检证明（58 定理零 sorry · 18 不变量 · 19 缺陷）+ React 19 画布与监控"),
+                    ("双轨高可用底座", "国内跨 AZ 双活 LB + 3 对等 K3s/隔离节点（零中断滚动）；海外 AWS CDK 全托管隔离栈"),
+                    ("高并发网关与数据层", "Go 无状态多协议网关（36+ 上游），Redis HA 租约/缓存 + MySQL 无锁调度与锁降级"),
+                    ("无状态存储与媒体链路", "去 FUSE 切私有 COS/S3 + 签名 CDN 分片回源；BBR 跨境中转直写与 Agent 沙箱隔离"),
                 ],
             },
             {
@@ -122,12 +122,12 @@ CONTENT = {
                     ("2.54M+", "Daily Requests · Live", True),
                     ("569 QPS", "Live Peak · 400M Dual-LB", True),
                     ("230+ GB", "Daily Media · COS+CDN", False),
-                    ("-44.3%", "AWS Cut · CN -39%", False),
+                    ("1.8–2.7s", "Relay p50 · Was 17s", False),
                 ],
                 "bullets": [
-                    ("Dual-Track Cloud", "CN dual-active LB + HA K3s + COS/CDN; Global AWS Go CDK 0-NAT isolated stacks"),
-                    ("Gateway & Delivery", "Go multi-protocol gateway (36+ providers), lock/cache tuning, CI sandbox & Agent Swarm"),
-                    ("Proofs & Full-Stack", "Lean 4 machine-checked proofs (58 theorems, 0 sorry, 19 bugs) + React 19 & ops UI"),
+                    ("Dual-Track HA Core", "CN dual-AZ LB + 3-node peer K3s (zero-downtime); Global AWS CDK isolated stacks"),
+                    ("Gateway & Data Plane", "Stateless Go gateway (36+ providers), Redis HA leases & MySQL lock-free queues"),
+                    ("Storage & Media Edge", "Stateless COS/S3 + signed range-CDN, BBR cross-region relay & sandboxed agents"),
                 ],
             },
             {
