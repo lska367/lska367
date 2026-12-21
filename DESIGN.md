@@ -2,9 +2,9 @@
 version: alpha
 name: Obsidian Telemetry Blueprint
 description: >-
-  Precision telemetry and systems-blueprint visual identity for lska367's GitHub profile:
-  dark-first obsidian surfaces, cool-slate daylight parity, tabular metrics, restrained badges,
-  and 3-second scannable engineering cards.
+  Cohesive 3-act editorial and systems-blueprint visual identity for lska367's GitHub profile:
+  a single flagship Hero Dossier anchored by a 3px gradient rail, calm interior 1px plates,
+  zero redundant copy, and matched dark/light SVG parity.
 omitted:
   - section: motion
     reason: "GitHub profile READMEs render static SVGs and HTML without JavaScript transitions."
@@ -12,14 +12,14 @@ omitted:
 
 ## Overview
 
-**Visual reference**: Aerospace Telemetry & Systems Blueprint — dark-mode precision instrumentation inspired by GitHub Dark Canvas, Linear technical specifications, and Swiss modular data sheets, paired with a cool-slate daylight mode for automatic `prefers-color-scheme` parity.
+**Visual reference**: Aerospace Telemetry Dossier & Swiss Editorial Systems Monograph — dark-mode precision instrumentation inspired by GitHub Dark Canvas, Linear technical specs, and Swiss modular plates, paired with a cool-slate daylight mode for automatic `prefers-color-scheme` parity.
 
-Core principles:
+Core narrative & design principles:
 
-1. **Tech-forward precision** — Crisp `1px` structural hairlines, tabular monospace indices/metrics, cobalt-to-violet accent rails, and subtle `26px` dot-matrix backgrounds replace noisy gradients and sticker walls.
-2. **3-second scannability** — Every project card answers *what it is*, *quantified impact (at most 4 KPIs)*, and *core engineering pillars (at most 4 modules)* in a single glance.
-3. **Dark / Light parity** — Every custom SVG asset ships matched dark and light themes with identical geometry via `<picture>` and `prefers-color-scheme`.
-4. **Zero third-party fragility** — Charts and project blueprint cards are generated locally as static SVGs by zero-dependency Python scripts and committed to `assets/`.
+1. **Three-act narrative flow** — Act I (`Hero Dossier`) states identity, manifesto, unifying systems thesis, and background *once*; Act II (`01 · 代表工程`) proves both ends of the thesis (`StarLab` cloud platform + `volta-t2iopt` GPU engine); Act III (`02 · 技术架构与动态`) maps the 3-layer stack directly back to those systems alongside live GitHub telemetry.
+2. **Single-focal-rail hierarchy** — Only the Act I Hero Dossier carries the `3px` cobalt→indigo→violet top rail, radial ambient glow, and corner-reticle monogram. All interior plates step down to crisp `1px` frames so the page reads as one unified monograph instead of competing dashboard widgets.
+3. **Zero redundancy & no double headers** — Never repeat career history, education, or project summaries outside their single canonical card. Omit redundant Markdown H3 headings, badge stacks, and prose summaries directly above self-contained SVG plates.
+4. **Dark / Light parity & zero third-party fragility** — Every SVG ships matched dark and light themes with identical geometry via `<picture>` and zero-dependency Python generators committed to `assets/`.
 
 ## Colors
 
@@ -74,33 +74,32 @@ colors:
 ```
 
 - **Color roles**:
-  - `primary` (`#38BDF8` dark / `#1D4ED8` light) — primary highlights, bullet markers, and key metric numerals.
-  - `secondary` (`#818CF8` dark / `#4F46E5` light) — formal-proof / secondary telemetry accent.
-  - `status-live` (`#34D399` dark / `#047857` light) — live production dot and positive efficiency/cost metrics.
-  - `accent-cobalt` → `accent-indigo` → `accent-violet` — reserved strictly for thin top accent rails (`3px`), banner rule (`4px`), and subtle ambient radial glows.
-- **Border contrast**: Structural card hairlines use `dark.border` / `light.border` (`1px`); interactive/pill frames step up to `dark.border-strong` / `light.border-strong`.
+  - `primary` (`#38BDF8` dark / `#1D4ED8` light) — GPU/data highlights, bullet markers, and key metric numerals.
+  - `secondary` (`#818CF8` dark / `#4F46E5` light) — formal proofs, GPU layer accents, and academic timeline markers.
+  - `status-live` (`#34D399` dark / `#047857` light) — active status dots, production platform rail (`StarLab`), and efficiency gains.
+  - `accent-cobalt` → `accent-indigo` → `accent-violet` — reserved strictly for the flagship Hero Dossier rail, monogram stroke, and soft backdrop glow.
 
 ## Typography
 
-Use cross-platform CJK-safe sans-serif for titles and narrative prose, paired with monospace for indices, eyebrow labels, tech pills, domains, and KPI telemetry numbers.
+Cross-platform CJK-safe sans-serif for titles and narrative prose, paired with monospace for chapter eyebrows, indices, tech chips, domains, and tabular telemetry numerals.
 
 ```yaml
 typography:
   headline-display:
     fontFamily: "Segoe UI, -apple-system, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Droid Sans Fallback, sans-serif"
-    fontSize: 54px
+    fontSize: 44px
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: -0.02em
   headline-lg:
     fontFamily: "Segoe UI, -apple-system, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Droid Sans Fallback, sans-serif"
-    fontSize: 25px
+    fontSize: 24px
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: -0.01em
   headline-md:
     fontFamily: "Segoe UI, -apple-system, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, Droid Sans Fallback, sans-serif"
-    fontSize: 16.5px
+    fontSize: 16px
     fontWeight: 700
     lineHeight: 1.35
   body-md:
@@ -115,13 +114,13 @@ typography:
     lineHeight: 1.5
   label-mono:
     fontFamily: "JetBrains Mono, SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace"
-    fontSize: 11.5px
+    fontSize: 11px
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: 0.06em
   metric-mono:
     fontFamily: "JetBrains Mono, SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace"
-    fontSize: 28px
+    fontSize: 27px
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: -0.02em
@@ -129,7 +128,7 @@ typography:
 
 ## Layout
 
-All profile SVGs share a canonical `1280px` viewport width so `banner`, `starlab-card`, and `activity-signal` align optically edge-to-edge inside GitHub's README column.
+All profile SVGs share a canonical `1280px` viewport width with `40px` outer horizontal padding (`1200px` inner grid) so every act aligns optically edge-to-edge inside GitHub's README column.
 
 ```yaml
 spacing:
@@ -141,37 +140,20 @@ spacing:
   xxl: 40px
 ```
 
-- **Hero Banner (`1280 × 268`)**:
-  - Live telemetry status pill (`ONLINE · AI INFRA & BIG DATA`), display typography (`52px`), gradient accent rule, architectural right-side gridlines, and corner-reticle monogram crest (`KY / LSKA367`).
-- **Profile Overview Card (`1280 × 316`)**:
-  - Top identity & manifesto row (`y = 20..92`): live telemetry indicator, eyebrow label, personal tagline + mission statement, and right-aligned domain pills.
-  - 2-column Bento grid (`y = 104..292`, `592 × 188`, `16px` gap): current status/internship card (`01`) and vertical dashed education timeline (`02`).
-- **Project Blueprint Card (`1280 × 560`)**:
-  - Outer horizontal padding: `{spacing.xxl}` (`40px`), yielding a `1200px` inner grid.
-  - Grid gutter: `{spacing.md}` (`16px`).
-  - Header zone (`y = 26..106`): live telemetry indicator, title, subtitle, and right-aligned tech pills.
-  - KPI Telemetry Strip (`y = 118..206`): 4 equal columns (`288 × 88`, `16px` gap).
-  - Engineering Pillar Grid (`y = 224..496`): 2 × 2 modular cards (`592 × 128`, `16px` gap).
-  - Footer Hairline (`y = 514..548`): sanitized project note on the left, public URLs on the right.
-- **Focus, Experience & Honors Card (`1280 × 376`)**:
-  - 2-column Bento grid (`592 × 256`, `16px` gap): 4 numbered research focus tracks (`01`) and dashed career timeline + inset Honors strip (`02`).
-- **Tech Stack Matrix (`1280 × 388`)**:
-  - 3 × 2 modular domain cards (`388 × 128`, `18px` col gap, `16px` row gap) with auto-wrapping monospace tech chips.
-- **Activity Signal Telemetry (`1280 × 604`)**:
-  - Full-width 52-week contribution line/area chart (`1200 × 264`) above balanced 2-column GitHub Stats & Language Bar cards (`592 × 232`).
+- **Act I — Hero Dossier (`1280 × 504`)**: Flagship opening canvas combining live status pill, identity, personal manifesto, 2-line systems thesis, right monogram crest with corner reticles, and integrated 3-column foundation strip (`388 × 216`, `18px` gap: Experience | Education & Honor | Focus Vectors).
+- **Act II — Selected Engineering Plates (`1280 × 560` each)**: Calm `1px` framed chapter plates (`WORK 01 · StarLab` and `WORK 02 · volta-t2iopt`) with 4 KPI tiles (`288 × 88`) and 2×2 engineering pillars (`592 × 128`).
+- **Act III — 3-Layer Systems Stack (`1280 × 368`)**: Full-width horizontal layer rows (`1200 × 78`, `12px` gap) linking `L3 ← StarLab`, `L2 ← ByteDance`, and `L1 ← volta-t2iopt · ECNU`.
+- **Act III — Activity Signal Telemetry (`1280 × 604`)**: Full-width 52-week contribution curve (`1200 × 264`) above balanced 2-column GitHub Stats and Language Bar panels (`592 × 232`).
 
 ## Elevation & Depth
 
-Depth is expressed through flat tonal stepping and crisp borders rather than drop shadows:
+Depth uses restrained tonal stepping rather than drop shadows:
 
-- **Layer 0 (Canvas)**: Gradient from `bg-from` to `bg-to` overlaid with a `26px` dot-matrix grid (`dot`, opacity `0.045` dark / `0.05` light) and subtle ambient radial glows in `accent-cobalt` / `accent-violet` (`opacity <= 0.22`).
-- **Layer 1 (Module Cards)**: Solid `surface` fill enclosed by a `1px` `border` hairline.
-- **Layer 2 (Icon Wells & Pills)**: Solid `surface-elevated` or `pill-bg` fill with `1px` `border-strong` for pills.
-- **Accent Rail**: A `3px` clipped horizontal bar (`accent-cobalt → accent-indigo → accent-violet`) anchors the top edge of every blueprint card.
+- **Flagship Hero Canvas (Act I only)**: Gradient `bg-from → bg-to`, `26px` dot-matrix grid, subtle ambient radial glows (`opacity <= 0.24`), right architectural gridlines, and a `3px` cobalt→indigo→violet top rail.
+- **Interior Plates (Act II & III)**: Quiet gradient `bg-from → bg-to`, faint `26px` dot-matrix grid (`0.035` dark / `0.04` light), crisp `1px` `border` frame — zero heavy top rails or ambient glows.
+- **Sub-panels & Chips**: Solid `surface` / `surface-elevated` / `pill-bg` fills framed by `1px` `border` hairlines and `2px`–`3px` semantic micro-accent ticks.
 
 ## Shapes
-
-Consistent medium-soft rounding keeps technical cards approachable without drifting into bubbly consumer UI.
 
 ```yaml
 rounded:
@@ -180,53 +162,44 @@ rounded:
   sm: 6px
   md: 10px
   lg: 14px
-  xl: 24px
+  xl: 22px
   full: 9999px
 ```
 
-- Outer blueprint card frame: `{rounded.lg}` (`14px`).
-- KPI cards and 2×2 engineering pillar cards: `{rounded.md}` (`10px`).
-- Vector icon wells: `7px` (`sm`/`md` transitional micro-radius inside pillar cards).
-- Tech pills and Shields.io `flat-square` badges: `{rounded.sm}` (`6px`) / crisp square corners.
-- Telemetry status dot: `{rounded.full}` (`9999px`).
+- Outer plate frames: `{rounded.lg}` (`14px`).
+- Inner Bento tiles, KPI tiles, and layer rows: `{rounded.md}` (`10px`).
+- Monogram crest: `{rounded.xl}` (`22px` outer / `16px` inner).
+- Tech pills, chips, and compact honor strip: `{rounded.sm}` (`6px`).
+- Live telemetry dots and status pill: `{rounded.full}` (`9999px`).
 
 ## Motion & Micro-interaction
 
-GitHub READMEs sanitize CSS animations and JavaScript; all motion tokens are intentionally omitted. Progressive interaction relies purely on native browser/GitHub affordances:
+GitHub READMEs sanitize CSS animations and JavaScript; motion tokens are intentionally omitted. Interaction relies purely on native browser affordances:
 
 - **Theme adaptation**: Instant dark/light SVG swap via `<picture>` and `prefers-color-scheme: dark`.
-- **Self-contained cards**: Each project showcase is complete inside its `1280×560` blueprint card without collapsible breakdown tables; `<details>` is reserved strictly for the bilingual English toggle.
+- **Language toggle**: `<details>` is reserved solely for switching to the mirrored English dossier.
 
 ## Voice & Content Strategy
 
-Keep every showcase scannable, concrete, and jargon-light so both engineers and recruiters understand the impact in seconds:
-
-- **3-second scan rule**: Headline → 1-sentence positioning → visual blueprint card (4 KPIs + 4 pillar cards) → 1-line link footer.
-- **Copy budget**: Each pillar bullet stays on 1 visual line (roughly ≤ 30 CJK characters or ≤ 14 English words). Lead with capability and outcome before tool names.
-- **Badge restraint**: Maximum 3 `flat-square` Shields.io badges per project heading, all anchored with `labelColor=0F172A` and palette-matched values (`#10B981`, `#2563EB`, `#4F46E5`).
+- **One story, zero repetition**: State each fact once in its rightful act. Never echo card contents in extra Markdown headings, badge rows, or prose paragraphs.
+- **Editorial section titles**: Use Swiss numbered act headings (`## 01 · 代表工程`, `## 02 · 技术架构与动态`) with a single bridge sentence connecting each act to the next.
+- **3-second scan budget**: Keep pillar bullets to 1 visual line (≤ 30 CJK chars or ≤ 14 English words). Lead with outcome before tool names.
+- **Restrained badges**: Use `labelColor=0F172A` `flat-square` Shields.io badges strictly for the single-row top action bar and bottom view counter.
 - **Public sanitization**: Never expose private IPv4 addresses, cloud account/org/instance/bucket IDs, internal/staging hostnames, or secrets.
 
 ## Components
 
 ```yaml
 components:
-  banner-card:
+  hero-dossier:
     backgroundColor: "{colors.dark.surface}"
     textColor: "{colors.dark.on-surface}"
     typography: "{typography.headline-display}"
     rounded: "{rounded.lg}"
     padding: "{spacing.xxl}"
     width: 1280px
-    height: 268px
-  profile-card:
-    backgroundColor: "{colors.dark.surface}"
-    textColor: "{colors.dark.on-surface}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.xxl}"
-    width: 1280px
-    height: 316px
-  blueprint-card:
+    height: 504px
+  blueprint-plate:
     backgroundColor: "{colors.dark.surface}"
     textColor: "{colors.dark.on-surface}"
     typography: "{typography.body-sm}"
@@ -234,22 +207,14 @@ components:
     padding: "{spacing.xxl}"
     width: 1280px
     height: 560px
-  experience-card:
-    backgroundColor: "{colors.dark.surface}"
-    textColor: "{colors.dark.on-surface}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.xxl}"
-    width: 1280px
-    height: 376px
-  stack-matrix:
+  stack-layers:
     backgroundColor: "{colors.dark.surface}"
     textColor: "{colors.dark.on-surface}"
     typography: "{typography.label-mono}"
     rounded: "{rounded.lg}"
     padding: "{spacing.xxl}"
     width: 1280px
-    height: 388px
+    height: 368px
   activity-panel:
     backgroundColor: "{colors.dark.surface}"
     textColor: "{colors.dark.on-surface}"
@@ -258,59 +223,33 @@ components:
     padding: "{spacing.xxl}"
     width: 1280px
     height: 604px
-  kpi-tile:
-    backgroundColor: "{colors.dark.surface}"
-    textColor: "{colors.dark.on-surface}"
-    typography: "{typography.metric-mono}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.md}"
-    width: 288px
-    height: 88px
-  pillar-tile:
-    backgroundColor: "{colors.dark.surface}"
-    textColor: "{colors.dark.on-surface-secondary}"
-    typography: "{typography.body-sm}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.md}"
-    width: 592px
-    height: 128px
-  tech-pill:
+  tech-chip:
     backgroundColor: "{colors.dark.pill-bg}"
     textColor: "{colors.dark.pill-text}"
     typography: "{typography.label-mono}"
     rounded: "{rounded.sm}"
-    height: 28px
-  icon-well:
-    backgroundColor: "{colors.dark.surface-elevated}"
-    textColor: "{colors.dark.primary}"
-    rounded: "{rounded.sm}"
-    width: 28px
-    height: 28px
+    height: 24px
 ```
 
-> Structural `1px` borders (`colors.dark.border` / `colors.light.border` on cards, `border-strong` on pills) and the `3px` top gradient rail (`accent-cobalt → accent-indigo → accent-violet`) are applied directly by the SVG generators.
+> Structural `1px` borders (`colors.dark.border` / `colors.light.border`), semantic `2px`/`3px` micro-accents, and the Hero-only `3px` gradient rail are applied directly by the Python SVG generators.
 
-Canonical implementations and generated artifacts:
+Canonical generators and generated artifacts:
 
 - **Profile Document** → `@README.md`
-- **Hero Banner Generator** → `@scripts/make_banner.py` → `@assets/banner-dark.svg`, `@assets/banner-light.svg`
-- **Profile Overview Generator** → `@scripts/make_profile_card.py` → `@assets/profile-overview-zh-dark.svg`, `@assets/profile-overview-zh-light.svg`, `@assets/profile-overview-en-dark.svg`, `@assets/profile-overview-en-light.svg`
-- **Project Blueprint Generator** → `@scripts/make_project_cards.py` →
+- **Act I · Hero Dossier Generator** → `@scripts/make_hero_dossier.py` → `@assets/hero-dossier-zh-dark.svg`, `@assets/hero-dossier-zh-light.svg`, `@assets/hero-dossier-en-dark.svg`, `@assets/hero-dossier-en-light.svg`
+- **Act II · Project Blueprint Generator** → `@scripts/make_project_cards.py` →
   - StarLab: `@assets/starlab-card-zh-dark.svg`, `@assets/starlab-card-zh-light.svg`, `@assets/starlab-card-en-dark.svg`, `@assets/starlab-card-en-light.svg`
   - volta-t2iopt: `@assets/volta-t2iopt-card-zh-dark.svg`, `@assets/volta-t2iopt-card-zh-light.svg`, `@assets/volta-t2iopt-card-en-dark.svg`, `@assets/volta-t2iopt-card-en-light.svg`
-- **Focus & Experience Generator** → `@scripts/make_experience_card.py` → `@assets/focus-experience-zh-dark.svg`, `@assets/focus-experience-zh-light.svg`, `@assets/focus-experience-en-dark.svg`, `@assets/focus-experience-en-light.svg`
-- **Tech Stack Matrix Generator** → `@scripts/make_stack_card.py` → `@assets/tech-stack-zh-dark.svg`, `@assets/tech-stack-zh-light.svg`, `@assets/tech-stack-en-dark.svg`, `@assets/tech-stack-en-light.svg`
-- **Activity Signal Generator** → `@scripts/render_activity_signal.py` → `@assets/activity-signal.svg`, `@assets/activity-signal-light.svg`, `@assets/activity-signal-zh.svg`, `@assets/activity-signal-zh-light.svg`
+- **Act III · 3-Layer Stack Generator** → `@scripts/make_stack_card.py` → `@assets/tech-stack-zh-dark.svg`, `@assets/tech-stack-zh-light.svg`, `@assets/tech-stack-en-dark.svg`, `@assets/tech-stack-en-light.svg`
+- **Act III · Activity Signal Generator** → `@scripts/render_activity_signal.py` → `@assets/activity-signal.svg`, `@assets/activity-signal-light.svg`, `@assets/activity-signal-zh.svg`, `@assets/activity-signal-zh-light.svg`
 
 ## Do's and Don'ts
 
-- **Do** read color tokens directly from `DESIGN.md` inside generator scripts so documentation and rendered SVGs stay synchronized.
-- **Do** ship matched dark and light SVG variants with identical geometry for every custom graphic.
-- **Do** cap KPI strips at 4 quantified metrics and pillar grids at 4 cards (2 short bullets per card).
-- **Do** verify every generated SVG visually in both dark and light backgrounds for CJK/Latin clipping before pushing.
-- **Do** maintain WCAG AA contrast (≥ 4.5:1) for all body and label text.
-- **Don't** place more than 3 Shields.io badges on a single project heading or mix rainbow sticker colors.
-- **Don't** duplicate blueprint card content in extra collapsible breakdown tables or nested bullet walls below a project card.
-- **Don't** add heavy drop shadows, neon outer glows, animated GIFs, or third-party dynamic image hosts.
-- **Don't** introduce ad-hoc hex colors outside the `colors` token table without updating `DESIGN.md` and re-running lint.
-- **Don't** include internal IPs, cloud resource IDs, staging domains, or credentials in public profile assets.
+- **Do** read color tokens directly from `DESIGN.md` inside generator scripts.
+- **Do** reserve the loud `3px` gradient rail and ambient glow exclusively for the Act I Hero Dossier.
+- **Do** connect every section to the next with a single editorial bridge line so the profile reads as one continuous story.
+- **Do** verify full-page dark and light renders via headless Chromium screenshots before pushing.
+- **Don't** put duplicate H3 headings, badge stacks, or prose summaries right above a self-contained SVG plate.
+- **Don't** repeat experience, education, or focus items across multiple cards.
+- **Don't** place ungrounded tech dictionaries without linking each layer back to real shipped systems.
+- **Don't** expose internal IPs, cloud resource IDs, staging domains, or credentials in public assets.

@@ -69,8 +69,10 @@ PROJECTS = {
         ),
         "zh": {
             "aria": "StarLab 灵鹿 AI 聚合平台 — 双轨云原生架构、高并发媒体链路、弹性 CI/CD 与 Lean 4 形式化验证总览",
+            "eyebrow": "WORK 01  ·  双轨云原生 AI 平台  ·  2026.09 – 2026.12",
+            "eyebrow_color": "status-live",
             "title": "StarLab · 灵鹿 AI 聚合平台",
-            "subtitle": "国内外双轨云原生 AI 模型聚合与创意工作台  ·  2026.09 – 2026.12",
+            "subtitle": "兼容 OpenAI / Claude / Gemini 协议的生产级多模态网关与创意工作台",
             "kpis": [
                 ("SCALE · 工程规模", "1,000+", "10+ 仓库工程提交", "primary"),
                 ("GATEWAY · 模型聚合", "36+", "上游供应商 · 多协议兼容", "primary"),
@@ -119,8 +121,10 @@ PROJECTS = {
         },
         "en": {
             "aria": "StarLab AI Aggregation Platform — Dual-Track Cloud Infra, High-Concurrency Media Pipeline, Elastic CI/CD, and Lean 4 Formal Verification",
+            "eyebrow": "WORK 01  ·  CLOUD-NATIVE AI PLATFORM  ·  2026.09 – 2026.12",
+            "eyebrow_color": "status-live",
             "title": "StarLab · Linglu AI Aggregation Platform",
-            "subtitle": "Dual-Track Cloud-Native AI Model Gateway & Creative Studio  ·  2026.09 – 2026.12",
+            "subtitle": "Production Multi-Modal Gateway (OpenAI / Claude / Gemini) & Creative Studio",
             "kpis": [
                 ("ENGINEERING VOLUME", "1,000+", "Commits across 10+ repos", "primary"),
                 ("MODEL COVERAGE", "36+", "Upstream AI providers", "primary"),
@@ -176,6 +180,8 @@ PROJECTS = {
         ),
         "zh": {
             "aria": "volta-t2iopt — 面向 Volta / Turing GPU 的 bf16 到 fp16 Tensor Core 精度迁移与文生图推理优化引擎",
+            "eyebrow": "WORK 02  ·  GPU 底层推理优化引擎  ·  OPEN SOURCE",
+            "eyebrow_color": "primary",
             "title": "volta-t2iopt · 文生图推理优化引擎",
             "subtitle": "面向 Volta / Turing GPU 的 bf16→fp16 Tensor Core 精度迁移与服务引擎",
             "kpis": [
@@ -226,6 +232,8 @@ PROJECTS = {
         },
         "en": {
             "aria": "volta-t2iopt — Pre-Ampere GPU bf16-to-fp16 Tensor Core Precision Porting & T2I Inference Engine",
+            "eyebrow": "WORK 02  ·  PRE-AMPERE GPU INFERENCE ENGINE  ·  OPEN SOURCE",
+            "eyebrow_color": "primary",
             "title": "volta-t2iopt · Pre-Ampere T2I Inference Engine",
             "subtitle": "Safe bf16→fp16 Tensor Core Porting & Serving Engine for Volta / Turing GPUs",
             "kpis": [
@@ -455,8 +463,8 @@ def render_pillars(
 
 def build_svg(project: dict, lang: str, theme: str, p: dict[str, str]) -> str:
     c = project[lang]
-    dot_op = "0.045" if theme == "dark" else "0.05"
-    glow_op = "0.20" if theme == "dark" else "0.14"
+    dot_op = "0.035" if theme == "dark" else "0.04"
+    eb_color = p[c["eyebrow_color"]]
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(c['aria'])}">
   <defs>
@@ -467,39 +475,24 @@ def build_svg(project: dict, lang: str, theme: str, p: dict[str, str]) -> str:
       <stop offset="0" stop-color="{p['bg-from']}"/>
       <stop offset="1" stop-color="{p['bg-to']}"/>
     </linearGradient>
-    <linearGradient id="top-rail" x1="0" y1="0" x2="{W}" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="{p['accent-cobalt']}"/>
-      <stop offset="0.5" stop-color="{p['accent-indigo']}"/>
-      <stop offset="1" stop-color="{p['accent-violet']}"/>
-    </linearGradient>
-    <radialGradient id="glow-a" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="{p['accent-cobalt']}" stop-opacity="{glow_op}"/>
-      <stop offset="1" stop-color="{p['accent-cobalt']}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow-b" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="{p['accent-violet']}" stop-opacity="{glow_op}"/>
-      <stop offset="1" stop-color="{p['accent-violet']}" stop-opacity="0"/>
-    </radialGradient>
     <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="1.15" fill="{p['dot']}" opacity="{dot_op}"/>
+      <circle cx="1.5" cy="1.5" r="1.1" fill="{p['dot']}" opacity="{dot_op}"/>
     </pattern>
   </defs>
 
   <g clip-path="url(#frame-clip)">
     <rect width="{W}" height="{H}" fill="url(#bg)"/>
-    <circle cx="1140" cy="40" r="320" fill="url(#glow-a)"/>
-    <circle cx="220" cy="540" r="280" fill="url(#glow-b)"/>
     <rect width="{W}" height="{H}" fill="url(#dots)"/>
-    <rect x="0" y="0" width="{W}" height="3" fill="url(#top-rail)"/>
   </g>
   <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="none" stroke="{p['border']}" stroke-width="1"/>
 
   <!-- Header -->
   <g>
-    <circle cx="48" cy="52" r="9" fill="{p['status-live']}" opacity="0.20"/>
-    <circle cx="48" cy="52" r="4" fill="{p['status-live']}"/>
-    <text x="66" y="60" font-family="{SANS}" font-size="25" font-weight="700" letter-spacing="-0.01em" fill="{p['on-surface']}">{escape(c['title'])}</text>
-    <text x="40" y="88" font-family="{SANS}" font-size="14.5" fill="{p['on-surface-muted']}">{escape(c['subtitle'])}</text>
+    <circle cx="46" cy="29" r="5.5" fill="{eb_color}" opacity="0.22"/>
+    <circle cx="46" cy="29" r="2.8" fill="{eb_color}"/>
+    <text x="58" y="33" font-family="{MONO}" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="{p['on-surface-muted']}">{escape(c['eyebrow'])}</text>
+    <text x="40" y="68" font-family="{SANS}" font-size="24" font-weight="700" letter-spacing="-0.01em" fill="{p['on-surface']}">{escape(c['title'])}</text>
+    <text x="40" y="94" font-family="{SANS}" font-size="14" fill="{p['on-surface-muted']}">{escape(c['subtitle'])}</text>
   </g>
   {render_pills(project['pills'], p)}
 

@@ -7,39 +7,24 @@
       <stop offset="0" stop-color="#0B1220"/>
       <stop offset="1" stop-color="#101C33"/>
     </linearGradient>
-    <linearGradient id="top-rail" x1="0" y1="0" x2="1280" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#2563EB"/>
-      <stop offset="0.5" stop-color="#4F46E5"/>
-      <stop offset="1" stop-color="#8B5CF6"/>
-    </linearGradient>
-    <radialGradient id="glow-a" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#2563EB" stop-opacity="0.20"/>
-      <stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow-b" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.20"/>
-      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
-    </radialGradient>
     <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
-      <circle cx="1.5" cy="1.5" r="1.15" fill="#FFFFFF" opacity="0.045"/>
+      <circle cx="1.5" cy="1.5" r="1.1" fill="#FFFFFF" opacity="0.035"/>
     </pattern>
   </defs>
 
   <g clip-path="url(#frame-clip)">
     <rect width="1280" height="560" fill="url(#bg)"/>
-    <circle cx="1140" cy="40" r="320" fill="url(#glow-a)"/>
-    <circle cx="220" cy="540" r="280" fill="url(#glow-b)"/>
     <rect width="1280" height="560" fill="url(#dots)"/>
-    <rect x="0" y="0" width="1280" height="3" fill="url(#top-rail)"/>
   </g>
   <rect x="0.5" y="0.5" width="1279" height="559" rx="14" fill="none" stroke="#1E3050" stroke-width="1"/>
 
   <!-- Header -->
   <g>
-    <circle cx="48" cy="52" r="9" fill="#34D399" opacity="0.20"/>
-    <circle cx="48" cy="52" r="4" fill="#34D399"/>
-    <text x="66" y="60" font-family="'Segoe UI', -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Droid Sans Fallback', Ubuntu, Helvetica, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.01em" fill="#F1F5F9">StarLab · 灵鹿 AI 聚合平台</text>
-    <text x="40" y="88" font-family="'Segoe UI', -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Droid Sans Fallback', Ubuntu, Helvetica, Arial, sans-serif" font-size="14.5" fill="#94A3B8">国内外双轨云原生 AI 模型聚合与创意工作台  ·  2026.09 – 2026.12</text>
+    <circle cx="46" cy="29" r="5.5" fill="#34D399" opacity="0.22"/>
+    <circle cx="46" cy="29" r="2.8" fill="#34D399"/>
+    <text x="58" y="33" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" font-weight="600" letter-spacing="0.08em" fill="#94A3B8">WORK 01  ·  双轨云原生 AI 平台  ·  2026.09 – 2026.12</text>
+    <text x="40" y="68" font-family="'Segoe UI', -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Droid Sans Fallback', Ubuntu, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.01em" fill="#F1F5F9">StarLab · 灵鹿 AI 聚合平台</text>
+    <text x="40" y="94" font-family="'Segoe UI', -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Droid Sans Fallback', Ubuntu, Helvetica, Arial, sans-serif" font-size="14" fill="#94A3B8">兼容 OpenAI / Claude / Gemini 协议的生产级多模态网关与创意工作台</text>
   </g>
   <g><rect x="960" y="40" width="48" height="28" rx="6" fill="#13223A" stroke="#2B436E" stroke-width="1"/><text x="984.0" y="58.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="600" fill="#93C5FD">Go</text></g>
   <g><rect x="1016" y="40" width="52" height="28" rx="6" fill="#13223A" stroke="#2B436E" stroke-width="1"/><text x="1042.0" y="58.5" text-anchor="middle" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="600" fill="#93C5FD">K3s</text></g>

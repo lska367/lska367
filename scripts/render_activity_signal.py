@@ -513,8 +513,7 @@ def main() -> int:
     chart_h, cards_h = 264, 232
     H = header_h + chart_h + gap + cards_h + 24
 
-    dot_op = "0.045" if THEME == "dark" else "0.05"
-    glow_op = "0.20" if THEME == "dark" else "0.14"
+    dot_op = "0.035" if THEME == "dark" else "0.04"
     area_top_op = "0.34" if THEME == "dark" else "0.22"
 
     svg = [
@@ -525,18 +524,8 @@ def main() -> int:
         f'<linearGradient id="bg" x1="0" y1="0" x2="{W}" y2="{H}" gradientUnits="userSpaceOnUse">'
         f'<stop offset="0" stop-color="{PAL["bg-from"]}"/>'
         f'<stop offset="1" stop-color="{PAL["bg-to"]}"/></linearGradient>',
-        f'<linearGradient id="top-rail" x1="0" y1="0" x2="{W}" y2="0" gradientUnits="userSpaceOnUse">'
-        f'<stop offset="0" stop-color="{PAL["accent-cobalt"]}"/>'
-        f'<stop offset="0.5" stop-color="{PAL["accent-indigo"]}"/>'
-        f'<stop offset="1" stop-color="{PAL["accent-violet"]}"/></linearGradient>',
-        f'<radialGradient id="glow-a" cx="0.5" cy="0.5" r="0.5">'
-        f'<stop offset="0" stop-color="{PAL["accent-cobalt"]}" stop-opacity="{glow_op}"/>'
-        f'<stop offset="1" stop-color="{PAL["accent-cobalt"]}" stop-opacity="0"/></radialGradient>',
-        f'<radialGradient id="glow-b" cx="0.5" cy="0.5" r="0.5">'
-        f'<stop offset="0" stop-color="{PAL["accent-violet"]}" stop-opacity="{glow_op}"/>'
-        f'<stop offset="1" stop-color="{PAL["accent-violet"]}" stop-opacity="0"/></radialGradient>',
         f'<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">'
-        f'<circle cx="1.5" cy="1.5" r="1.15" fill="{PAL["dot"]}" opacity="{dot_op}"/></pattern>',
+        f'<circle cx="1.5" cy="1.5" r="1.1" fill="{PAL["dot"]}" opacity="{dot_op}"/></pattern>',
         '<linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0%" stop-color="{PAL["primary"]}" stop-opacity="{area_top_op}"/>'
         f'<stop offset="100%" stop-color="{PAL["primary"]}" stop-opacity="0.01"/>'
@@ -544,17 +533,12 @@ def main() -> int:
         "</defs>",
         '<g clip-path="url(#frame-clip)">',
         f'<rect width="{W}" height="{H}" fill="url(#bg)"/>',
-        f'<circle cx="{W - 140}" cy="30" r="320" fill="url(#glow-a)"/>',
-        f'<circle cx="200" cy="{H - 20}" r="280" fill="url(#glow-b)"/>',
         f'<rect width="{W}" height="{H}" fill="url(#dots)"/>',
-        f'<rect x="0" y="0" width="{W}" height="3" fill="url(#top-rail)"/>',
         "</g>",
         f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="none" stroke="{PAL["border"]}" stroke-width="1"/>',
         '<g>',
-        f'<circle cx="46" cy="31" r="7.5" fill="{PAL["status-live"]}" opacity="0.20"/>',
-        f'<circle cx="46" cy="31" r="3.5" fill="{PAL["status-live"]}"/>',
-        f'<text x="60" y="35" font-family="{MONO_FONT}" font-size="11" font-weight="600" letter-spacing="0.08em" fill="{PAL["on-surface-muted"]}">{esc(CTX["eyebrow"])}</text>',
-        f'<text x="{pad}" y="68" font-family="{UI_FONT}" font-size="22" font-weight="700" letter-spacing="-0.01em" fill="{PAL["on-surface"]}">{esc(CTX["header_title"])}</text>',
+        f'<text x="{pad}" y="35" font-family="{MONO_FONT}" font-size="11" font-weight="600" letter-spacing="0.08em" fill="{PAL["on-surface-muted"]}">{esc(CTX["eyebrow"])}</text>',
+        f'<text x="{pad}" y="67" font-family="{UI_FONT}" font-size="21" font-weight="700" letter-spacing="-0.01em" fill="{PAL["on-surface"]}">{esc(CTX["header_title"])}</text>',
         '</g>',
         build_chart(pad, header_h, inner, chart_h, mondays, series, total, args.lang),
         build_stats(pad, header_h + chart_h + gap, left_w, cards_h, stats, args.username),

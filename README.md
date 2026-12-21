@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="Kai Yang — Big Data Development Intern at ByteDance; M.S. in AI at ECNU" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dossier-zh-dark.svg">
+  <img src="assets/hero-dossier-zh-light.svg" alt="杨锴（Kai Yang · lska367）个人档案：做一个有思考的奶龙 — AI 与数据系统工程师" width="100%">
 </picture>
 
 <div align="center">
@@ -9,16 +9,11 @@
 
 </div>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-overview-zh-dark.svg">
-  <img src="assets/profile-overview-zh-light.svg" alt="杨锴（lska367）个人简介：做一个有思考的奶龙 · 字节跳动大数据开发实习生 · 华东师范大学人工智能硕士在读 · 东北林业大学本科" width="100%">
-</picture>
+---
 
-## 🚀 项目
+## 01 · 代表工程
 
-### 🌐 [StarLab（灵鹿 AI 聚合平台）](https://linglulink.com) &nbsp; ![Status](https://img.shields.io/badge/Status-Production-10B981?style=flat-square&labelColor=0F172A) ![Stack](https://img.shields.io/badge/Stack-Go_%C2%B7_K3s_%C2%B7_AWS_CDK_%C2%B7_Lean_4-2563EB?style=flat-square&labelColor=0F172A) ![Period](https://img.shields.io/badge/Period-2026.09_%E2%80%93_2026.12-4F46E5?style=flat-square&labelColor=0F172A)
-
-**国内外双轨云原生 AI 模型聚合与创意工作台** — 兼容 OpenAI / Claude / Gemini 协议的生产级多模态平台，主导双轨云基础设施、Go 核心网关与媒体流水线、弹性 CI/CD 与多 Agent 工程化及 Lean 4 形式化验证。
+两个互补的生产级工程，分别验证「上层云原生 AI 平台」与「底层 GPU 推理优化」两端能力：
 
 <a href="https://linglulink.com">
   <picture>
@@ -27,11 +22,9 @@
   </picture>
 </a>
 
-<sub>团队闭源生产项目 · [国内站 ↗](https://linglulink.com) · [海外站 ↗](https://linglulink.cn) · [设计系统 DESIGN.md →](DESIGN.md)</sub>
+<sub>01 / 云原生平台侧 · 团队闭源生产项目 · [国内站 linglulink.com ↗](https://linglulink.com) · [海外站 linglulink.cn ↗](https://linglulink.cn)</sub>
 
-### ⚡ [volta-t2iopt](https://github.com/lska367/volta-t2iopt) &nbsp; ![Status](https://img.shields.io/badge/Status-Open_Source-10B981?style=flat-square&labelColor=0F172A) ![Stack](https://img.shields.io/badge/Stack-PyTorch_%C2%B7_Triton_%C2%B7_CUDA_%C2%B7_V100-2563EB?style=flat-square&labelColor=0F172A) ![Stars](https://img.shields.io/github/stars/lska367/volta-t2iopt?style=flat-square&label=Stars&labelColor=0F172A&color=4F46E5)
-
-**面向 Volta / Turing GPU 的文生图（T2I）推理优化引擎** — 将 `bf16`-native 扩散模型安全迁移至 `fp16` Tensor Core，打通硬件能力探针、4 档可回滚优化 Pass、单卡防 OOM 推理调度与 OpenAI 兼容 HTTP 服务闭环。
+<br/>
 
 <a href="https://github.com/lska367/volta-t2iopt">
   <picture>
@@ -40,34 +33,29 @@
   </picture>
 </a>
 
-<sub>开源项目 · V100 实测最高 6.83× 端到端加速 · [源码仓库 ↗](https://github.com/lska367/volta-t2iopt) · [设计系统 DESIGN.md →](DESIGN.md)</sub>
+<sub>02 / 底层推理侧 · 开源推理引擎 · [GitHub 源码与 Benchmark ↗](https://github.com/lska367/volta-t2iopt)</sub>
 
-## 🔭 聚焦与经历
+---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/focus-experience-zh-dark.svg">
-  <img src="assets/focus-experience-zh-light.svg" alt="研究聚焦、字节跳动与益普索实习经历及国家励志奖学金" width="100%">
-</picture>
+## 02 · 技术架构与动态
 
-## ⚡ 技术栈
+按实践层级收束的三层技术栈，以及近 52 周开源贡献与仓库语言分布：
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/tech-stack-zh-dark.svg">
-  <img src="assets/tech-stack-zh-light.svg" alt="技术栈全景：数据工程、LLM 推理优化、分布式与 Agent、后端云原生、存储运维与 Lean 4 形式化验证" width="100%">
+  <img src="assets/tech-stack-zh-light.svg" alt="三层技术栈全景：L3 生产平台与形式化验证（StarLab）、L2 大规模数据与分布式（ByteDance）、L1 GPU 推理与大模型应用（volta-t2iopt · ECNU）" width="100%">
 </picture>
 
-## 📊 活跃度信号
+<br/>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-signal-zh.svg">
   <img src="assets/activity-signal-zh-light.svg" alt="贡献信号：近 52 周贡献折线 · GitHub 统计 · 常用语言" width="100%">
 </picture>
 
-## 📫 联系
-
 <div align="center">
 
-<sub>欢迎交流 LLM 推理优化 / 云原生 AI 基础设施 / 大数据开发 · [yangkamboy@outlook.com](mailto:yangkamboy@outlook.com) · [个人博客 ↗](https://lska367.github.io) · [DESIGN.md →](DESIGN.md)</sub>
+<sub>欢迎交流 LLM 推理优化 / 云原生架构 / 大数据开发 · [yangkamboy@outlook.com](mailto:yangkamboy@outlook.com) · [个人博客 ↗](https://lska367.github.io) · [设计系统 DESIGN.md →](DESIGN.md)</sub>
 
 </div>
 
@@ -82,24 +70,22 @@
 
 <br>
 
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dossier-en-dark.svg">
+  <img src="assets/hero-dossier-en-light.svg" alt="Kai Yang (lska367) Dossier: Be a thinking Nailong — AI & Data Systems Engineer" width="100%">
+</picture>
 
-## Hi there 👋 I'm Kai Yang (lska367)
+<div align="center">
 
 [![Email](https://img.shields.io/badge/Email-yangkamboy%40outlook.com-2563EB?style=flat-square&labelColor=0F172A)](mailto:yangkamboy@outlook.com) &nbsp; [![GitHub](https://img.shields.io/badge/GitHub-lska367-1E293B?style=flat-square&logo=github&logoColor=white&labelColor=0F172A)](https://github.com/lska367) &nbsp; [![Blog](https://img.shields.io/badge/Blog-lska367.github.io-4F46E5?style=flat-square&labelColor=0F172A)](https://lska367.github.io)
 
 </div>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-overview-en-dark.svg">
-  <img src="assets/profile-overview-en-light.svg" alt="Kai Yang (lska367) Profile: Be a thinking Nailong · ByteDance Big Data Dev Intern · M.S. in AI at ECNU · B.S. at NEFU" width="100%">
-</picture>
+---
 
-## 🚀 Projects
+## 01 · Selected Engineering
 
-### 🌐 [StarLab (Linglu AI Aggregation Platform)](https://linglulink.com) &nbsp; ![Status](https://img.shields.io/badge/Status-Production-10B981?style=flat-square&labelColor=0F172A) ![Stack](https://img.shields.io/badge/Stack-Go_%C2%B7_K3s_%C2%B7_AWS_CDK_%C2%B7_Lean_4-2563EB?style=flat-square&labelColor=0F172A) ![Period](https://img.shields.io/badge/Period-2026.09_%E2%80%93_2026.12-4F46E5?style=flat-square&labelColor=0F172A)
-
-**Dual-track cloud-native AI model aggregation & creative studio** — production multi-modal gateway (OpenAI / Claude / Gemini compatible); led dual-track cloud infrastructure, Go gateway & media pipeline, elastic CI/CD & Agentic DevOps, and Lean 4 formal verification.
+Two complementary production systems proving end-to-end depth across cloud-native AI platforms and GPU inference engines:
 
 <a href="https://linglulink.com">
   <picture>
@@ -108,11 +94,9 @@
   </picture>
 </a>
 
-<sub>Closed-source team production project · [CN Site ↗](https://linglulink.com) · [Global Site ↗](https://linglulink.cn) · [Design System DESIGN.md →](DESIGN.md)</sub>
+<sub>01 / Cloud-native platform · Closed-source team production project · [CN Site ↗](https://linglulink.com) · [Global Site ↗](https://linglulink.cn)</sub>
 
-### ⚡ [volta-t2iopt](https://github.com/lska367/volta-t2iopt) &nbsp; ![Status](https://img.shields.io/badge/Status-Open_Source-10B981?style=flat-square&labelColor=0F172A) ![Stack](https://img.shields.io/badge/Stack-PyTorch_%C2%B7_Triton_%C2%B7_CUDA_%C2%B7_V100-2563EB?style=flat-square&labelColor=0F172A) ![Stars](https://img.shields.io/github/stars/lska367/volta-t2iopt?style=flat-square&label=Stars&labelColor=0F172A&color=4F46E5)
-
-**Pre-Ampere GPU (Volta / Turing) text-to-image inference engine** — ports `bf16`-native diffusion models onto `fp16` Tensor Cores via hardware probing, 4 reversible optimization passes, OOM-safe single-GPU scheduling, and an OpenAI-compatible HTTP server.
+<br/>
 
 <a href="https://github.com/lska367/volta-t2iopt">
   <picture>
@@ -121,38 +105,31 @@
   </picture>
 </a>
 
-<sub>Open-source project · Up to 6.83× end-to-end speedup on V100 · [Repository ↗](https://github.com/lska367/volta-t2iopt) · [Design System DESIGN.md →](DESIGN.md)</sub>
+<sub>02 / GPU inference engine · Open-source project · [Source & Benchmarks ↗](https://github.com/lska367/volta-t2iopt)</sub>
 
-## 🔭 Focus & Experience
+---
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/focus-experience-en-dark.svg">
-  <img src="assets/focus-experience-en-light.svg" alt="Current focus, internships at ByteDance and Ipsos, and National Inspirational Scholarship" width="100%">
-</picture>
+## 02 · Architecture & Signal
 
-## ⚡ Tech Stack
+A three-layer capability map grounded in shipped systems, paired with live 52-week contribution telemetry:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/tech-stack-en-dark.svg">
-  <img src="assets/tech-stack-en-light.svg" alt="Technical Stack Matrix: Data Engineering, LLM Inference, Distributed & Agents, Backend & Cloud, Storage & Systems, Formal & Craft" width="100%">
+  <img src="assets/tech-stack-en-light.svg" alt="Three-Layer Technical Stack: L3 Platform & Proofs (StarLab), L2 Data & Distributed (ByteDance), L1 GPU Inference & LLM Apps (volta-t2iopt · ECNU)" width="100%">
 </picture>
 
-## 📊 Activity Signal
+<br/>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-signal.svg">
   <img src="assets/activity-signal-light.svg" alt="Contribution signal: 52-week line chart · GitHub stats · most used languages" width="100%">
 </picture>
 
-## 📫 Contact
-
 <div align="center">
 
 <sub>Open to discuss LLM inference optimization / cloud-native AI infra / big data engineering · [yangkamboy@outlook.com](mailto:yangkamboy@outlook.com) · [Blog ↗](https://lska367.github.io) · [DESIGN.md →](DESIGN.md)</sub>
 
 </div>
-
----
 
 </details>
 
