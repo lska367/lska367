@@ -5,27 +5,17 @@
 
 <div align="center">
 
-**✨ Make AI usable everywhere 🌍**
-
-[![Email](https://img.shields.io/badge/email-yangkamboy%40outlook.com-EA4335?style=flat-square&logo=microsoftoutlook&logoColor=white)](mailto:yangkamboy@outlook.com)
-[![GitHub](https://img.shields.io/badge/GitHub-lska367-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/lska367)
-[![Blog](https://img.shields.io/badge/Blog-lska367.github.io-FF5722?style=flat-square&logo=githubpages&logoColor=white)](https://lska367.github.io)
-[![Followers](https://img.shields.io/github/followers/lska367?style=flat-square&logo=github&label=Followers&color=2563EB)](https://github.com/lska367?tab=followers)
+[![Email](https://img.shields.io/badge/Email-yangkamboy%40outlook.com-2563EB?style=flat-square&labelColor=0F172A)](mailto:yangkamboy@outlook.com)
+[![GitHub](https://img.shields.io/badge/GitHub-lska367-1E293B?style=flat-square&logo=github&logoColor=white&labelColor=0F172A)](https://github.com/lska367)
+[![Blog](https://img.shields.io/badge/Blog-lska367.github.io-4F46E5?style=flat-square&labelColor=0F172A)](https://lska367.github.io)
+[![Followers](https://img.shields.io/github/followers/lska367?style=flat-square&logo=github&label=Followers&labelColor=0F172A&color=10B981)](https://github.com/lska367?tab=followers)
 
 </div>
 
-> 🦖 **做一个有思考的奶龙**
->
-> 🎓 **华东师范大学 · 人工智能硕士在读**（2026.09 –）
->
-> 💼 **字节跳动 · 国际化广告与交易部门** — 大数据开发实习生（2026.11 –）｜ TikTok 广告转化归因算法与数据链路优化
-
-## 🎓 学习经历
-
-| 阶段 | 学校 | 专业 | 时间 |
-|:----:|------|------|------|
-| 硕士 | **华东师范大学** · 计算机科学与技术学院 | 人工智能（保研） | 2026.09 – |
-| 本科 | **东北林业大学** · 计算机与人工智能学院 | 数据科学与大数据技术 | 2022 – 2026 |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-overview-zh-dark.svg">
+  <img src="assets/profile-overview-zh-light.svg" alt="杨锴（lska367）个人简介：做一个有思考的奶龙 · 字节跳动大数据开发实习生 · 华东师范大学人工智能硕士在读 · 东北林业大学本科" width="100%">
+</picture>
 
 ## 🚀 项目
 
@@ -112,26 +102,16 @@
 
 ## Hi there 👋 I'm Kai Yang (lska367)
 
-**✨ Make AI usable everywhere 🌍**
-
-[![Email](https://img.shields.io/badge/email-yangkamboy%40outlook.com-EA4335?style=flat-square&logo=microsoftoutlook&logoColor=white)](mailto:yangkamboy@outlook.com)
-[![GitHub](https://img.shields.io/badge/GitHub-lska367-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/lska367)
-[![Blog](https://img.shields.io/badge/Blog-lska367.github.io-FF5722?style=flat-square&logo=githubpages&logoColor=white)](https://lska367.github.io)
+[![Email](https://img.shields.io/badge/Email-yangkamboy%40outlook.com-2563EB?style=flat-square&labelColor=0F172A)](mailto:yangkamboy@outlook.com)
+[![GitHub](https://img.shields.io/badge/GitHub-lska367-1E293B?style=flat-square&logo=github&logoColor=white&labelColor=0F172A)](https://github.com/lska367)
+[![Blog](https://img.shields.io/badge/Blog-lska367.github.io-4F46E5?style=flat-square&labelColor=0F172A)](https://lska367.github.io)
 
 </div>
 
-> 🦖 **Be a thinking Nailong** · *做一个有思考的奶龙*
->
-> 🎓 **M.S. in Artificial Intelligence** · East China Normal University (2026.09 –)
->
-> 💼 **Big Data Development Intern** · ByteDance, International Ads & Transactions (2026.11 –) — TikTok Ads conversion attribution & data pipelines
-
-## 🎓 Education
-
-| Degree | School | Major | Period |
-|:------:|--------|-------|--------|
-| M.S. | **East China Normal University** · School of Computer Science and Technology | Artificial Intelligence *(recommended admission)* | 2026.09 – |
-| B.S. | **Northeast Forestry University** · School of Computer and Artificial Intelligence | Data Science and Big Data Technology | 2022 – 2026 |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-overview-en-dark.svg">
+  <img src="assets/profile-overview-en-light.svg" alt="Kai Yang (lska367) Profile: Be a thinking Nailong · ByteDance Big Data Dev Intern · M.S. in AI at ECNU · B.S. at NEFU" width="100%">
+</picture>
 
 ## 🚀 Projects
 

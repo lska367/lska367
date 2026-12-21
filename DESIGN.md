@@ -141,7 +141,10 @@ spacing:
   xxl: 40px
 ```
 
-- **StarLab Blueprint Card (`1280 × 560`)**:
+- **Profile Overview Card (`1280 × 316`)**:
+  - Top identity & manifesto row (`y = 20..92`): live telemetry indicator, eyebrow label, personal tagline + mission statement, and right-aligned domain pills.
+  - 2-column Bento grid (`y = 104..292`, `592 × 188`, `16px` gap): current status/internship card (`01`) and vertical dashed education timeline (`02`).
+- **Project Blueprint Card (`1280 × 560`)**:
   - Outer horizontal padding: `{spacing.xxl}` (`40px`), yielding a `1200px` inner grid.
   - Grid gutter: `{spacing.md}` (`16px`).
   - Header zone (`y = 26..106`): live telemetry indicator, title, subtitle, and right-aligned tech pills.
@@ -199,6 +202,14 @@ Keep every showcase scannable, concrete, and jargon-light so both engineers and 
 
 ```yaml
 components:
+  profile-card:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.on-surface}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.xxl}"
+    width: 1280px
+    height: 316px
   blueprint-card:
     backgroundColor: "{colors.dark.surface}"
     textColor: "{colors.dark.on-surface}"
@@ -243,6 +254,7 @@ Canonical implementations and generated artifacts:
 
 - **Profile Document** → `@README.md`
 - **Hero Banner Generator** → `@scripts/make_banner.py` → `@assets/banner-dark.svg`, `@assets/banner-light.svg`
+- **Profile Overview Generator** → `@scripts/make_profile_card.py` → `@assets/profile-overview-zh-dark.svg`, `@assets/profile-overview-zh-light.svg`, `@assets/profile-overview-en-dark.svg`, `@assets/profile-overview-en-light.svg`
 - **Project Blueprint Generator** → `@scripts/make_project_cards.py` →
   - StarLab: `@assets/starlab-card-zh-dark.svg`, `@assets/starlab-card-zh-light.svg`, `@assets/starlab-card-en-dark.svg`, `@assets/starlab-card-en-light.svg`
   - volta-t2iopt: `@assets/volta-t2iopt-card-zh-dark.svg`, `@assets/volta-t2iopt-card-zh-light.svg`, `@assets/volta-t2iopt-card-en-dark.svg`, `@assets/volta-t2iopt-card-en-light.svg`
