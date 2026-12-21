@@ -184,15 +184,14 @@ rounded:
 GitHub READMEs sanitize CSS animations and JavaScript; all motion tokens are intentionally omitted. Progressive interaction relies purely on native browser/GitHub affordances:
 
 - **Theme adaptation**: Instant dark/light SVG swap via `<picture>` and `prefers-color-scheme: dark`.
-- **Progressive disclosure**: High-level blueprint card stays visible; deep technical specs live inside native `<details>` blocks with compact Markdown tables.
+- **Self-contained cards**: Each project showcase is complete inside its `1280×560` blueprint card without collapsible breakdown tables; `<details>` is reserved strictly for the bilingual English toggle.
 
 ## Voice & Content Strategy
 
 Keep every showcase scannable, concrete, and jargon-light so both engineers and recruiters understand the impact in seconds:
 
-- **3-second scan rule**: Headline → 1-sentence positioning → visual blueprint card (4 KPIs + 4 pillar cards) → optional collapsible breakdown table.
+- **3-second scan rule**: Headline → 1-sentence positioning → visual blueprint card (4 KPIs + 4 pillar cards) → 1-line link footer.
 - **Copy budget**: Each pillar bullet stays on 1 visual line (roughly ≤ 30 CJK characters or ≤ 14 English words). Lead with capability and outcome before tool names.
-- **Tables over bullet walls**: Inside `<details>`, use a 3-column Markdown table (`Module | Core Engineering | Key Impact`) instead of multi-level nested bullet lists.
 - **Badge restraint**: Maximum 3 `flat-square` Shields.io badges per project heading, all anchored with `labelColor=0F172A` and palette-matched values (`#10B981`, `#2563EB`, `#4F46E5`).
 - **Public sanitization**: Never expose private IPv4 addresses, cloud account/org/instance/bucket IDs, internal/staging hostnames, or secrets.
 
@@ -244,7 +243,9 @@ Canonical implementations and generated artifacts:
 
 - **Profile Document** → `@README.md`
 - **Hero Banner Generator** → `@scripts/make_banner.py` → `@assets/banner-dark.svg`, `@assets/banner-light.svg`
-- **StarLab Blueprint Generator** → `@scripts/make_starlab_card.py` → `@assets/starlab-card-zh-dark.svg`, `@assets/starlab-card-zh-light.svg`, `@assets/starlab-card-en-dark.svg`, `@assets/starlab-card-en-light.svg`
+- **Project Blueprint Generator** → `@scripts/make_project_cards.py` →
+  - StarLab: `@assets/starlab-card-zh-dark.svg`, `@assets/starlab-card-zh-light.svg`, `@assets/starlab-card-en-dark.svg`, `@assets/starlab-card-en-light.svg`
+  - volta-t2iopt: `@assets/volta-t2iopt-card-zh-dark.svg`, `@assets/volta-t2iopt-card-zh-light.svg`, `@assets/volta-t2iopt-card-en-dark.svg`, `@assets/volta-t2iopt-card-en-light.svg`
 - **Activity Signal Generator** → `@scripts/render_activity_signal.py`
 
 ## Do's and Don'ts
@@ -255,7 +256,7 @@ Canonical implementations and generated artifacts:
 - **Do** verify every generated SVG visually in both dark and light backgrounds for CJK/Latin clipping before pushing.
 - **Do** maintain WCAG AA contrast (≥ 4.5:1) for all body and label text.
 - **Don't** place more than 3 Shields.io badges on a single project heading or mix rainbow sticker colors.
-- **Don't** dump deeply nested bullet walls directly inside `<details>` — prefer compact 3-column tables.
+- **Don't** duplicate blueprint card content in extra collapsible breakdown tables or nested bullet walls below a project card.
 - **Don't** add heavy drop shadows, neon outer glows, animated GIFs, or third-party dynamic image hosts.
 - **Don't** introduce ad-hoc hex colors outside the `colors` token table without updating `DESIGN.md` and re-running lint.
 - **Don't** include internal IPs, cloud resource IDs, staging domains, or credentials in public profile assets.

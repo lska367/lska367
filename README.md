@@ -40,32 +40,18 @@
 
 <sub>团队闭源生产项目 · [国内站 ↗](https://linglulink.com) · [海外站 ↗](https://linglulink.cn) · [设计系统 DESIGN.md →](DESIGN.md)</sub>
 
-<details>
-<summary><b>查看分模块技术拆解</b></summary>
+### ⚡ [volta-t2iopt](https://github.com/lska367/volta-t2iopt) &nbsp; ![Status](https://img.shields.io/badge/Status-Open_Source-10B981?style=flat-square&labelColor=0F172A) ![Stack](https://img.shields.io/badge/Stack-PyTorch_%C2%B7_Triton_%C2%B7_CUDA_%C2%B7_V100-2563EB?style=flat-square&labelColor=0F172A) ![Stars](https://img.shields.io/github/stars/lska367/volta-t2iopt?style=flat-square&label=Stars&labelColor=0F172A&color=4F46E5)
 
-<br>
+**面向 Volta / Turing GPU 的文生图（T2I）推理优化引擎** — 将 `bf16`-native 扩散模型安全迁移至 `fp16` Tensor Core，打通硬件能力探针、4 档可回滚优化 Pass、单卡防 OOM 推理调度与 OpenAI 兼容 HTTP 服务闭环。
 
-| 模块 | 核心工作 | 关键成果 |
-|:----:|----------|----------|
-| **双轨云架构** | 国内腾讯云多节点 HA K3s + COS/CDN 迁移；海外 AWS Go CDK v2 多环境隔离栈（CloudFront/WAF/ECS Fargate/RDS/Valkey/SES） | 后端去 FUSE 完全无状态化；海外 0-NAT 降本 **44.3%** |
-| **网关与媒体** | Go 多协议路由（36+ 上游）、分层 RBAC、计费账本与 LLM/VLM 内容安全；无状态 `file-edge` 与跨区中转预签名 PUT 直传 | 熔断/分片重组/BBR 调优；开环与突发压测面向 **1000 RPS** |
-| **弹性 CI/CD** | 自建 Forgejo 影响面精准测试、MySQL 8.4 隔离夹具、弹性沙箱 Runner；双轨隔离门禁与零停机发布/晋级/回滚 | 跨仓 Coding Agent Swarm 审校流 + 移动托管 AI 研发台 |
-| **形式化验证** | Lean 4 建模计费账本、路由熔断、异步媒体任务与多租户/双轨隔离四大核心域并机检证明 | **58 条**公理审计定理（**0 `sorry`**）、**18** 不变量、**19** 缺陷规约 |
-| **全栈与监控** | React 19 + TS + Vite 用户端/管理端核心交付（无限画布、客户端直传、全量账单导出、供给权重路由） | 聚合 Prometheus 与 AWS CloudWatch/ECS 统一运维大盘 |
+<a href="https://github.com/lska367/volta-t2iopt">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/volta-t2iopt-card-zh-dark.svg">
+    <img src="assets/volta-t2iopt-card-zh-light.svg" alt="volta-t2iopt — 面向 Volta / Turing GPU 的 bf16 到 fp16 Tensor Core 精度迁移与文生图推理优化引擎" width="100%">
+  </picture>
+</a>
 
-</details>
-
-### 🔍 [vllm-sniffer](https://github.com/lska367/vllm-sniffer) &nbsp; ![vLLM](https://img.shields.io/badge/vLLM-0080FF?style=flat-square) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Stars](https://img.shields.io/github/stars/lska367/vllm-sniffer?style=flat-square&logo=github&label=Stars&color=2563EB)
-
-**非侵入式 vLLM 运行时 tracer** — 观测调度 / 前向 / 采样 / KV cache 压力，定位 `temp=0` 输出不一致的浮点根因；含分析工具（parquet / TTFT / flip 归因）与可视化前端。
-
-<sub>零行为侵入 · 当前主力 · [源码仓库 →](https://github.com/lska367/vllm-sniffer)</sub>
-
-### 📓 [kvcache_research](https://github.com/lska367/kvcache_research) &nbsp; ![KV Cache](https://img.shields.io/badge/KV_Cache-0A7EA4?style=flat-square) ![Status](https://img.shields.io/badge/Status-WIP-E67E22?style=flat-square)
-
-**KV Cache 研究笔记** — 论文精读、测量与复现记录，整理中。
-
-<sub>可复现实验 · [源码仓库 →](https://github.com/lska367/kvcache_research)</sub>
+<sub>开源项目 · V100 实测最高 6.83× 端到端加速 · [源码仓库 ↗](https://github.com/lska367/volta-t2iopt) · [设计系统 DESIGN.md →](DESIGN.md)</sub>
 
 ## 🔭 目前在做
 
@@ -158,32 +144,18 @@
 
 <sub>Closed-source team production project · [CN Site ↗](https://linglulink.com) · [Global Site ↗](https://linglulink.cn) · [Design System DESIGN.md →](DESIGN.md)</sub>
 
-<details>
-<summary><b>View module-by-module breakdown</b></summary>
+### ⚡ [volta-t2iopt](https://github.com/lska367/volta-t2iopt) &nbsp; ![Status](https://img.shields.io/badge/Status-Open_Source-10B981?style=flat-square&labelColor=0F172A) ![Stack](https://img.shields.io/badge/Stack-PyTorch_%C2%B7_Triton_%C2%B7_CUDA_%C2%B7_V100-2563EB?style=flat-square&labelColor=0F172A) ![Stars](https://img.shields.io/github/stars/lska367/volta-t2iopt?style=flat-square&label=Stars&labelColor=0F172A&color=4F46E5)
 
-<br>
+**Pre-Ampere GPU (Volta / Turing) text-to-image inference engine** — ports `bf16`-native diffusion models onto `fp16` Tensor Cores via hardware probing, 4 reversible optimization passes, OOM-safe single-GPU scheduling, and an OpenAI-compatible HTTP server.
 
-| Module | Core Engineering | Key Impact |
-|:------:|------------------|------------|
-| **Dual-Track Cloud** | CN: multi-node HA K3s + COS/CDN migration; Global: AWS Go CDK v2 isolated stacks (CloudFront/WAF/ECS Fargate/RDS/Valkey/SES) | Fully stateless backend (de-FUSE); **-44.3%** AWS baseline cost via 0-NAT |
-| **Gateway & Media** | Go multi-protocol routing (36+ providers), RBAC, billing ledger & LLM/VLM safety guard; stateless `file-edge` & direct-to-storage relay pool | Fast-fail, chunked streaming & BBR tuning; open-loop benchmarks toward **1000 RPS** |
-| **Elastic CI/CD** | Self-hosted Forgejo selective CI, isolated MySQL 8.4 fixtures & elastic sandbox runners; CN/Global scope gates & zero-downtime releases | Multi-agent Swarm PR review/merge skills + mobile-hosted AI dev studio |
-| **Formal Proofs** | Lean 4 state-machine modeling & kernel proofs across billing, routing, async jobs, and multi-tenant / dual-track isolation | **58** axiom-audited theorems (**0 `sorry`**), **18** invariants, **19** bug fix specs |
-| **Full-Stack & Ops** | React 19 + TS + Vite user & admin portals (infinite canvas, direct client uploads, async ledger exports, weighted supply routing) | Unified ops dashboard spanning Prometheus and AWS CloudWatch/ECS |
+<a href="https://github.com/lska367/volta-t2iopt">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/volta-t2iopt-card-en-dark.svg">
+    <img src="assets/volta-t2iopt-card-en-light.svg" alt="volta-t2iopt — Pre-Ampere GPU bf16-to-fp16 Tensor Core Precision Porting and T2I Inference Engine" width="100%">
+  </picture>
+</a>
 
-</details>
-
-### 🔍 [vllm-sniffer](https://github.com/lska367/vllm-sniffer) &nbsp; ![vLLM](https://img.shields.io/badge/vLLM-0080FF?style=flat-square) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Stars](https://img.shields.io/github/stars/lska367/vllm-sniffer?style=flat-square&logo=github&label=Stars&color=2563EB)
-
-**Non-intrusive vLLM runtime tracer** — observes scheduling / forward / sampling / KV-cache pressure and root-causes `temp=0` output divergence; ships analysis tools (parquet / TTFT / flip attribution) and an offline webapp.
-
-<sub>Zero behavior change · main project · [Repository →](https://github.com/lska367/vllm-sniffer)</sub>
-
-### 📓 [kvcache_research](https://github.com/lska367/kvcache_research) &nbsp; ![KV Cache](https://img.shields.io/badge/KV_Cache-0A7EA4?style=flat-square) ![Status](https://img.shields.io/badge/Status-WIP-E67E22?style=flat-square)
-
-**KV-cache research notes** — paper reading, measurements and reproduction logs, work in progress.
-
-<sub>Reproducible experiments · [Repository →](https://github.com/lska367/kvcache_research)</sub>
+<sub>Open-source project · Up to 6.83× end-to-end speedup on V100 · [Repository ↗](https://github.com/lska367/volta-t2iopt) · [Design System DESIGN.md →](DESIGN.md)</sub>
 
 ## 🔭 Currently
 
