@@ -1,0 +1,345 @@
+#!/usr/bin/env python3
+"""Generate unified, calm 920px 1:1 profile canvas SVGs from DESIGN.md tokens.
+
+Combines Identity, StarLab, volta-t2iopt, Background, and Core Stack into ONE
+continuous glare-free sheet separated only by 1px horizontal/vertical hairlines.
+
+Usage:
+    python3 scripts/make_profile_canvas.py
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+ROOT = Path(__file__).resolve().parent.parent
+DESIGN_MD = ROOT / "DESIGN.md"
+OUT = ROOT / "assets"
+
+W, H = 920, 964
+PAD = 44
+INNER_W = W - 2 * PAD  # 832
+
+SANS = (
+    "'Segoe UI', -apple-system, 'PingFang SC', 'Hiragino Sans GB', "
+    "'Microsoft YaHei', 'Noto Sans CJK SC', 'Droid Sans Fallback', "
+    "Ubuntu, Helvetica, Arial, sans-serif"
+)
+MONO = (
+    "'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', "
+    "Menlo, monospace"
+)
+
+REQUIRED_TOKENS = (
+    "canvas",
+    "surface-subtle",
+    "border",
+    "on-surface",
+    "on-surface-secondary",
+    "on-surface-muted",
+    "accent",
+    "accent-subtle",
+)
+
+CONTENT = {
+    "zh": {
+        "aria": "杨锴（Kai Yang · lska367）个人主页：做一个有思考的奶龙 · StarLab · volta-t2iopt · 经历与技术栈",
+        "name_sub": "杨锴 · lska367",
+        "tagline_lead": "做一个有思考的奶龙",
+        "tagline_sub": "Make AI usable everywhere",
+        "role_1_bold": "字节跳动",
+        "role_1_rest": " · 大数据开发实习生",
+        "role_2_bold": "华东师范大学",
+        "role_2_rest": " · 人工智能硕士在读",
+        "projects": [
+            {
+                "idx": "01",
+                "title": "StarLab · 灵鹿 AI 聚合平台",
+                "meta": "双轨云原生 AI 平台 · 2026.09–12",
+                "kpis": [
+                    ("1,000+", "工程提交 · 10+ 仓库", False),
+                    ("36+", "上游 AI 供应商", False),
+                    ("-44.3%", "AWS 海外 0-NAT 降本", True),
+                    ("58 条", "Lean 4 零 sorry 定理", True),
+                ],
+                "bullets": [
+                    ("双轨云架构", "国内高可用 K3s + COS/CDN 无状态存储；海外 AWS Go CDK 编排多环境隔离栈"),
+                    ("高并发网关与 CI/CD", "Go 多协议网关（1000 RPS 调优）、跨区媒体直传、Forgejo 沙箱与 Agent 审校"),
+                    ("形式化验证与全栈", "Lean 4 四大核心域机检证明（18 不变量 · 19 缺陷）+ React 19 画布与监控"),
+                ],
+            },
+            {
+                "idx": "02",
+                "title": "volta-t2iopt · 文生图推理优化引擎",
+                "meta": "开源 · Volta / Turing GPU",
+                "kpis": [
+                    ("6.83×", "V100 1024² 端到端加速", True),
+                    ("95%", "cuBLAS GEMM 上限", False),
+                    ("0.991", "SSIM 保真 · 逐位等价", True),
+                    ("-10 GiB", "显存直降 · 4-bit TE", False),
+                ],
+                "bullets": [
+                    ("安全精度迁移", "在线自适应 2 的幂预缩放（HybridLinear），释放 V100 FP16 张量核且零溢出"),
+                    ("4 档可回滚 Pass", "硬件探针自动决策，串联 CUTLASS FMHA、VAE FP16 与逐位等价 Triton 融合"),
+                    ("防 OOM 推理服务", "双模型实测（6B 6.28× / 7B 6.83×），内置 LRU 缓存、OpenAI API 与 151 单测"),
+                ],
+            },
+        ],
+        "bg_title": "经历与学历",
+        "bg_items": [
+            ("字节跳动", "大数据开发实习生", "2026.11 –", True),
+            ("益普索（中国）", "AI 算法实习生", "2025.12–02", False),
+            ("华东师范大学", "人工智能硕士（保研）", "2026.09 –", True),
+            ("东北林业大学", "数据科学 · 励志奖学金", "2022–2026", False),
+        ],
+        "stack_title": "核心技术栈",
+        "stack_groups": [
+            ("云原生与验证", "StarLab", "Go · K3s · AWS CDK · Docker · Nginx · Lean 4"),
+            ("数据与分布式", "ByteDance", "Spark · Flink · Hive · SQL · Ray · MySQL · Redis"),
+            ("推理与大模型", "volta-t2iopt", "PyTorch · Triton · vLLM · KV Cache · Mooncake"),
+        ],
+    },
+    "en": {
+        "aria": "Kai Yang (lska367) Profile: Be a thinking Nailong · StarLab · volta-t2iopt · Background & Stack",
+        "name_sub": "杨锴 · lska367",
+        "tagline_lead": "Be a thinking Nailong",
+        "tagline_sub": "Make AI usable everywhere",
+        "role_1_bold": "ByteDance",
+        "role_1_rest": " · Big Data Dev Intern",
+        "role_2_bold": "ECNU",
+        "role_2_rest": " · M.S. in AI Candidate",
+        "projects": [
+            {
+                "idx": "01",
+                "title": "StarLab · AI Aggregation Platform",
+                "meta": "Dual-Track AI Cloud · 2026.09–12",
+                "kpis": [
+                    ("1,000+", "Commits · 10+ Repos", False),
+                    ("36+", "Upstream Providers", False),
+                    ("-44.3%", "AWS 0-NAT Cost Cut", True),
+                    ("58", "Lean 4 · 0 Sorry Proofs", True),
+                ],
+                "bullets": [
+                    ("Dual-Track Cloud", "CN HA K3s + stateless COS/CDN; Global AWS Go CDK isolated stacks (-44.3% cost)"),
+                    ("Gateway & CI/CD", "Go multi-protocol routing (1000 RPS tuning), relay direct upload & Agent Swarm"),
+                    ("Proofs & Full-Stack", "Lean 4 proofs on 4 core domains (18 invariants, 19 bugs) + React 19 & ops UI"),
+                ],
+            },
+            {
+                "idx": "02",
+                "title": "volta-t2iopt · Pre-Ampere T2I Engine",
+                "meta": "Open Source · Volta / Turing GPU",
+                "kpis": [
+                    ("6.83×", "V100 1024² Speedup", True),
+                    ("95%", "cuBLAS GEMM Ceiling", False),
+                    ("0.991", "SSIM · Bit-Exact S5", True),
+                    ("-10 GiB", "VRAM Cut · 4-bit TE", False),
+                ],
+                "bullets": [
+                    ("Adaptive Porting", "Online power-of-2 prescaling unlocks V100 FP16 Tensor Cores with zero NaN"),
+                    ("4 Reversible Passes", "Hardware probe + HybridLinear, CUTLASS FMHA, VAE FP16 & bit-exact Triton"),
+                    ("OOM-Safe Serving", "Verified 6B (6.28×) & 7B (6.83×); 4-bit TE, LRU cache, OpenAI API & 151 tests"),
+                ],
+            },
+        ],
+        "bg_title": "Background",
+        "bg_items": [
+            ("ByteDance", "Big Data Dev Intern", "2026.11 –", True),
+            ("Ipsos China", "AI Algorithm Intern", "2025.12–02", False),
+            ("ECNU", "M.S. in AI (Recommended)", "2026.09 –", True),
+            ("NEFU", "B.S. Data Sci · Scholar", "2022–2026", False),
+        ],
+        "stack_title": "Core Stack",
+        "stack_groups": [
+            ("Cloud & Proofs", "StarLab", "Go · K3s · AWS CDK · Docker · Nginx · Lean 4"),
+            ("Data & Distributed", "ByteDance", "Spark · Flink · Hive · SQL · Ray · MySQL · Redis"),
+            ("Inference & LLMs", "volta-t2iopt", "PyTorch · Triton · vLLM · KV Cache · Mooncake"),
+        ],
+    },
+}
+
+
+def parse_design_colors(path: Path) -> dict[str, dict[str, str]]:
+    text = path.read_text(encoding="utf-8")
+    sec_match = re.search(r"##\s+Colors\b.*?```yaml\s*\n(.*?)```", text, flags=re.DOTALL)
+    if not sec_match:
+        raise ValueError(f"Could not find ## Colors YAML block in {path}")
+    themes: dict[str, dict[str, str]] = {"dark": {}, "light": {}}
+    current_group: str | None = None
+    in_colors = False
+    for raw in sec_match.group(1).splitlines():
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        indent = len(raw) - len(raw.lstrip(" "))
+        line = raw.strip()
+        if indent == 0:
+            in_colors = line == "colors:"
+            current_group = None
+            continue
+        if not in_colors:
+            continue
+        if indent == 2:
+            current_group = line[:-1] if line in ("dark:", "light:") else None
+        elif indent == 4 and current_group in themes:
+            m = re.match(r'^([a-z0-9-]+):\s*"([^"]+)"\s*$', line)
+            if m:
+                themes[current_group][m.group(1)] = m.group(2)
+    for theme in ("dark", "light"):
+        missing = [k for k in REQUIRED_TOKENS if k not in themes[theme]]
+        if missing:
+            raise ValueError(f"Missing DESIGN.md colors.{theme} tokens: {missing}")
+    return themes
+
+
+def render_project(proj: dict, y0: int, p: dict[str, str]) -> str:
+    col_w = INNER_W // 4  # 208
+    parts = [
+        # Title row
+        f'<text x="{PAD}" y="{y0 + 42}" font-family="{MONO}" font-size="15" font-weight="700" fill="{p["accent"]}">{escape(proj["idx"])}</text>',
+        f'<text x="{PAD + 32}" y="{y0 + 42}" font-family="{SANS}" font-size="22" font-weight="700" letter-spacing="-0.01em" fill="{p["on-surface"]}">{escape(proj["title"])}</text>',
+        f'<text x="{W - PAD}" y="{y0 + 41}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{p["on-surface-muted"]}">{escape(proj["meta"])}</text>',
+    ]
+    # 4 open bold KPIs
+    for i, (val, label, is_accent) in enumerate(proj["kpis"]):
+        kx = PAD + i * col_w
+        parts.append(
+            f'<text x="{kx}" y="{y0 + 104}" font-family="{MONO}" font-size="30" font-weight="700" letter-spacing="-0.02em" fill="{p["accent"] if is_accent else p["on-surface"]}">{escape(val)}</text>'
+            f'<text x="{kx}" y="{y0 + 129}" font-family="{SANS}" font-size="13.5" fill="{p["on-surface-muted"]}">{escape(label)}</text>'
+        )
+    # 3 crisp 15px highlight bullets
+    for i, (lead, body) in enumerate(proj["bullets"]):
+        by = y0 + 174 + i * 34
+        parts.append(
+            f'<circle cx="{PAD + 5}" cy="{by - 5}" r="3.2" fill="{p["accent"]}"/>'
+            f'<text x="{PAD + 20}" y="{by}" font-family="{SANS}" font-size="15">'
+            f'<tspan font-weight="700" fill="{p["on-surface"]}">{escape(lead)}：</tspan>'
+            f'<tspan fill="{p["on-surface-secondary"]}">{escape(body)}</tspan>'
+            f'</text>'
+        )
+    return "".join(parts)
+
+
+def render_project_en(proj: dict, y0: int, p: dict[str, str]) -> str:
+    col_w = INNER_W // 4
+    parts = [
+        f'<text x="{PAD}" y="{y0 + 42}" font-family="{MONO}" font-size="15" font-weight="700" fill="{p["accent"]}">{escape(proj["idx"])}</text>',
+        f'<text x="{PAD + 32}" y="{y0 + 42}" font-family="{SANS}" font-size="22" font-weight="700" letter-spacing="-0.01em" fill="{p["on-surface"]}">{escape(proj["title"])}</text>',
+        f'<text x="{W - PAD}" y="{y0 + 41}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{p["on-surface-muted"]}">{escape(proj["meta"])}</text>',
+    ]
+    for i, (val, label, is_accent) in enumerate(proj["kpis"]):
+        kx = PAD + i * col_w
+        parts.append(
+            f'<text x="{kx}" y="{y0 + 104}" font-family="{MONO}" font-size="30" font-weight="700" letter-spacing="-0.02em" fill="{p["accent"] if is_accent else p["on-surface"]}">{escape(val)}</text>'
+            f'<text x="{kx}" y="{y0 + 129}" font-family="{SANS}" font-size="13.5" fill="{p["on-surface-muted"]}">{escape(label)}</text>'
+        )
+    for i, (lead, body) in enumerate(proj["bullets"]):
+        by = y0 + 174 + i * 34
+        parts.append(
+            f'<circle cx="{PAD + 5}" cy="{by - 5}" r="3.2" fill="{p["accent"]}"/>'
+            f'<text x="{PAD + 20}" y="{by}" font-family="{SANS}" font-size="14.5">'
+            f'<tspan font-weight="700" fill="{p["on-surface"]}">{escape(lead)}: </tspan>'
+            f'<tspan fill="{p["on-surface-secondary"]}">{escape(body)}</tspan>'
+            f'</text>'
+        )
+    return "".join(parts)
+
+
+def render_bottom_band(c: dict, p: dict[str, str]) -> str:
+    y0 = 688
+    parts = [
+        # Left column: Background (x = 44..444)
+        f'<text x="{PAD}" y="{y0 + 40}" font-family="{SANS}" font-size="16" font-weight="700" fill="{p["on-surface"]}">{escape(c["bg_title"])}</text>',
+    ]
+    for i, (org, role, period, active) in enumerate(c["bg_items"]):
+        iy = y0 + 82 + i * 40
+        dot_fill = p["accent"] if active else p["on-surface-muted"]
+        date_fill = p["accent"] if active else p["on-surface-muted"]
+        parts.append(
+            f'<circle cx="{PAD + 5}" cy="{iy - 5}" r="3.2" fill="{dot_fill}"/>'
+            f'<text x="{PAD + 18}" y="{iy}" font-family="{SANS}" font-size="14">'
+            f'<tspan font-weight="700" fill="{p["on-surface"]}">{escape(org)}</tspan>'
+            f'<tspan fill="{p["on-surface-secondary"]}"> · {escape(role)}</tspan>'
+            f'</text>'
+            f'<text x="444" y="{iy - 0.5}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{date_fill}">{escape(period)}</text>'
+        )
+
+    # Vertical hairline divider
+    parts.append(
+        f'<line x1="468" y1="{y0 + 26}" x2="468" y2="{y0 + 228}" stroke="{p["border"]}" stroke-width="1"/>'
+    )
+
+    # Right column: Core Stack (x = 492..876)
+    rx = 492
+    parts.append(
+        f'<text x="{rx}" y="{y0 + 40}" font-family="{SANS}" font-size="16" font-weight="700" fill="{p["on-surface"]}">{escape(c["stack_title"])}</text>'
+    )
+    for i, (group, origin, items) in enumerate(c["stack_groups"]):
+        gy = y0 + 82 + i * 56
+        parts.append(
+            f'<text x="{rx}" y="{gy}" font-family="{SANS}" font-size="14.5">'
+            f'<tspan font-weight="700" fill="{p["on-surface"]}">{escape(group)}</tspan>'
+            f'</text>'
+            f'<text x="{W - PAD}" y="{gy - 0.5}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{p["accent"]}">{escape(origin)}</text>'
+            f'<text x="{rx}" y="{gy + 23}" font-family="{MONO}" font-size="13" fill="{p["on-surface-secondary"]}">{escape(items)}</text>'
+        )
+    return "".join(parts)
+
+
+def build_svg(lang: str, theme: str, p: dict[str, str]) -> str:
+    c = CONTENT[lang]
+    proj_fn = render_project if lang == "zh" else render_project_en
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(c['aria'])}">
+  <rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="16" fill="{p['canvas']}" stroke="{p['border']}" stroke-width="1"/>
+
+  <!-- Band 1: Identity -->
+  <g>
+    <text x="{PAD}" y="68" font-family="{SANS}">
+      <tspan font-size="36" font-weight="700" letter-spacing="-0.02em" fill="{p['on-surface']}">Kai Yang</tspan>
+      <tspan dx="12" font-size="16" fill="{p['on-surface-muted']}">{escape(c['name_sub'])}</tspan>
+    </text>
+    <text x="{PAD}" y="106" font-family="{SANS}">
+      <tspan font-size="18" font-weight="700" fill="{p['on-surface']}">{escape(c['tagline_lead'])}</tspan>
+      <tspan font-size="16" fill="{p['border']}">  ·  </tspan>
+      <tspan font-size="16" font-weight="600" fill="{p['accent']}">{escape(c['tagline_sub'])}</tspan>
+    </text>
+    <text x="{W - PAD}" y="64" text-anchor="end" font-family="{SANS}" font-size="14.5">
+      <tspan font-weight="700" fill="{p['on-surface']}">{escape(c['role_1_bold'])}</tspan>
+      <tspan fill="{p['on-surface-secondary']}">{escape(c['role_1_rest'])}</tspan>
+    </text>
+    <text x="{W - PAD}" y="94" text-anchor="end" font-family="{SANS}" font-size="14.5">
+      <tspan font-weight="700" fill="{p['on-surface']}">{escape(c['role_2_bold'])}</tspan>
+      <tspan fill="{p['on-surface-secondary']}">{escape(c['role_2_rest'])}</tspan>
+    </text>
+  </g>
+  <line x1="{PAD}" y1="136" x2="{W - PAD}" y2="136" stroke="{p['border']}" stroke-width="1"/>
+
+  <!-- Band 2: StarLab -->
+  {proj_fn(c['projects'][0], 136, p)}
+  <line x1="{PAD}" y1="412" x2="{W - PAD}" y2="412" stroke="{p['border']}" stroke-width="1"/>
+
+  <!-- Band 3: volta-t2iopt -->
+  {proj_fn(c['projects'][1], 412, p)}
+  <line x1="{PAD}" y1="688" x2="{W - PAD}" y2="688" stroke="{p['border']}" stroke-width="1"/>
+
+  <!-- Band 4: Background & Core Stack -->
+  {render_bottom_band(c, p)}
+</svg>
+"""
+
+
+def main() -> None:
+    themes = parse_design_colors(DESIGN_MD)
+    OUT.mkdir(parents=True, exist_ok=True)
+    for lang in ("zh", "en"):
+        for theme in ("dark", "light"):
+            svg = build_svg(lang, theme, themes[theme])
+            path = OUT / f"profile-canvas-{lang}-{theme}.svg"
+            path.write_text(svg, encoding="utf-8")
+            print(f"wrote {path.relative_to(ROOT)} ({len(svg)} bytes)")
+
+
+if __name__ == "__main__":
+    main()
