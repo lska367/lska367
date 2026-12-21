@@ -69,8 +69,8 @@ CONTENT = {
                 ],
                 "bullets": [
                     ("双轨高可用底座", "国内跨 AZ 双活 LB + 3 对等 K3s/隔离节点（零中断滚动）；海外 AWS CDK 全托管隔离栈"),
-                    ("高并发网关与数据层", "Go 无状态多协议网关（36+ 上游），Redis HA 租约/缓存 + MySQL 无锁调度与锁降级"),
-                    ("无状态存储与媒体链路", "去 FUSE 切私有 COS/S3 + 签名 CDN 分片回源；BBR 跨境中转直写与 Agent 沙箱隔离"),
+                    ("多协议网关与数据层", "Go 无状态网关接入 36+ 上游，Redis HA 分布式租约/缓存 + 跨 AZ MySQL 无锁队列调度"),
+                    ("对象存储与媒体链路", "私有 COS/S3 + 签名 CDN 分片回源（Type-D/OAC）；BBR 跨境中转直写与隔离 Agent 沙箱"),
                 ],
             },
             {
@@ -126,8 +126,8 @@ CONTENT = {
                 ],
                 "bullets": [
                     ("Dual-Track HA Core", "CN dual-AZ LB + 3-node peer K3s (zero-downtime); Global AWS CDK isolated stacks"),
-                    ("Gateway & Data Plane", "Stateless Go gateway (36+ providers), Redis HA leases & MySQL lock-free queues"),
-                    ("Storage & Media Edge", "Stateless COS/S3 + signed range-CDN, BBR cross-region relay & sandboxed agents"),
+                    ("Gateway & Data Plane", "Stateless Go gateway (36+ providers), Redis HA leases & HA MySQL lock-free queues"),
+                    ("Storage & Media Edge", "Private COS/S3 + signed range-CDN, BBR cross-region relay & isolated Agent sandboxes"),
                 ],
             },
             {
