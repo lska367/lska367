@@ -59,18 +59,18 @@ CONTENT = {
         "projects": [
             {
                 "idx": "01",
-                "title": "StarLab · 灵鹿 AI 聚合平台",
-                "meta": "双轨云原生 AI 平台 · 2026.09–2026.12",
+                "title": "StarLab · 灵鹿多模态 MaaS 平台",
+                "meta": "双轨云原生 MaaS · 2026.09–2026.12",
                 "kpis": [
                     ("254万+", "单日请求量 · 生产实测", True),
                     ("569 QPS", "入口实测峰值 · 400M 双活", True),
-                    ("230+ GB", "单日媒体分发 · COS+CDN", False),
-                    ("1.8–2.7s", "跨境拉取 p50 · 原 17s", False),
+                    ("230+ GB", "单日多模态分发 · COS+CDN", False),
+                    ("0 5xx", "滚动零中断 · 693/693 OK", False),
                 ],
                 "bullets": [
-                    ("双轨高可用底座", "国内跨 AZ 双活 LB + 3 对等 K3s/隔离节点（零中断滚动）；海外 AWS CDK 全托管隔离栈"),
-                    ("多协议网关与数据层", "Go 无状态网关接入 36+ 上游，Redis HA 分布式租约/缓存 + 跨 AZ MySQL 无锁队列调度"),
-                    ("对象存储与媒体链路", "私有 COS/S3 + 签名 CDN 分片回源（Type-D/OAC）；BBR 跨境中转直写与隔离 Agent 沙箱"),
+                    ("双轨 MaaS 云底座", "国内跨 AZ 双活 LB + 3 对等 K3s/隔离节点；海外 AWS CDK 编排全托管多可用区隔离栈"),
+                    ("多模态服务网关", "Go 无状态统一 MaaS 接入（文本 SSE/图像/视频），含多租户隔离、流控熔断与计费账本"),
+                    ("异步调度与存储链路", "Redis HA 租约缓存 + 跨 AZ MySQL 无锁队列；私有 COS/S3 签名 CDN 与隔离 Agent 沙箱"),
                 ],
             },
             {
@@ -116,18 +116,18 @@ CONTENT = {
         "projects": [
             {
                 "idx": "01",
-                "title": "StarLab · AI Aggregation Platform",
-                "meta": "Dual-Track AI Cloud · 2026.09–2026.12",
+                "title": "StarLab · Multimodal MaaS Platform",
+                "meta": "Dual-Track Cloud MaaS · 2026.09–2026.12",
                 "kpis": [
                     ("2.54M+", "Daily Requests · Live", True),
                     ("569 QPS", "Live Peak · 400M Dual-LB", True),
                     ("230+ GB", "Daily Media · COS+CDN", False),
-                    ("1.8–2.7s", "Relay p50 · Was 17s", False),
+                    ("0 5xx", "Rolling Deploy · 693/693", False),
                 ],
                 "bullets": [
-                    ("Dual-Track HA Core", "CN dual-AZ LB + 3-node peer K3s (zero-downtime); Global AWS CDK isolated stacks"),
-                    ("Gateway & Data Plane", "Stateless Go gateway (36+ providers), Redis HA leases & HA MySQL lock-free queues"),
-                    ("Storage & Media Edge", "Private COS/S3 + signed range-CDN, BBR cross-region relay & isolated Agent sandboxes"),
+                    ("Dual-Track MaaS Cloud", "CN dual-AZ LB + 3-node peer K3s & isolated workers; Global AWS CDK multi-AZ stacks"),
+                    ("Multimodal MaaS API", "Stateless Go serving gateway (SSE text, image, video) with multi-tenant RBAC & billing"),
+                    ("Async Jobs & Storage", "Redis HA leases + MySQL lock-free queues; COS/S3 signed CDN & Agent sandboxes"),
                 ],
             },
             {
