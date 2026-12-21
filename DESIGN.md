@@ -141,6 +141,8 @@ spacing:
   xxl: 40px
 ```
 
+- **Hero Banner (`1280 × 268`)**:
+  - Live telemetry status pill (`ONLINE · AI INFRA & BIG DATA`), display typography (`52px`), gradient accent rule, architectural right-side gridlines, and corner-reticle monogram crest (`KY / LSKA367`).
 - **Profile Overview Card (`1280 × 316`)**:
   - Top identity & manifesto row (`y = 20..92`): live telemetry indicator, eyebrow label, personal tagline + mission statement, and right-aligned domain pills.
   - 2-column Bento grid (`y = 104..292`, `592 × 188`, `16px` gap): current status/internship card (`01`) and vertical dashed education timeline (`02`).
@@ -151,6 +153,12 @@ spacing:
   - KPI Telemetry Strip (`y = 118..206`): 4 equal columns (`288 × 88`, `16px` gap).
   - Engineering Pillar Grid (`y = 224..496`): 2 × 2 modular cards (`592 × 128`, `16px` gap).
   - Footer Hairline (`y = 514..548`): sanitized project note on the left, public URLs on the right.
+- **Focus, Experience & Honors Card (`1280 × 376`)**:
+  - 2-column Bento grid (`592 × 256`, `16px` gap): 4 numbered research focus tracks (`01`) and dashed career timeline + inset Honors strip (`02`).
+- **Tech Stack Matrix (`1280 × 388`)**:
+  - 3 × 2 modular domain cards (`388 × 128`, `18px` col gap, `16px` row gap) with auto-wrapping monospace tech chips.
+- **Activity Signal Telemetry (`1280 × 604`)**:
+  - Full-width 52-week contribution line/area chart (`1200 × 264`) above balanced 2-column GitHub Stats & Language Bar cards (`592 × 232`).
 
 ## Elevation & Depth
 
@@ -202,6 +210,14 @@ Keep every showcase scannable, concrete, and jargon-light so both engineers and 
 
 ```yaml
 components:
+  banner-card:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.on-surface}"
+    typography: "{typography.headline-display}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.xxl}"
+    width: 1280px
+    height: 268px
   profile-card:
     backgroundColor: "{colors.dark.surface}"
     textColor: "{colors.dark.on-surface}"
@@ -218,6 +234,30 @@ components:
     padding: "{spacing.xxl}"
     width: 1280px
     height: 560px
+  experience-card:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.on-surface}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.xxl}"
+    width: 1280px
+    height: 376px
+  stack-matrix:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.on-surface}"
+    typography: "{typography.label-mono}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.xxl}"
+    width: 1280px
+    height: 388px
+  activity-panel:
+    backgroundColor: "{colors.dark.surface}"
+    textColor: "{colors.dark.on-surface}"
+    typography: "{typography.metric-mono}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.xxl}"
+    width: 1280px
+    height: 604px
   kpi-tile:
     backgroundColor: "{colors.dark.surface}"
     textColor: "{colors.dark.on-surface}"
@@ -258,7 +298,9 @@ Canonical implementations and generated artifacts:
 - **Project Blueprint Generator** → `@scripts/make_project_cards.py` →
   - StarLab: `@assets/starlab-card-zh-dark.svg`, `@assets/starlab-card-zh-light.svg`, `@assets/starlab-card-en-dark.svg`, `@assets/starlab-card-en-light.svg`
   - volta-t2iopt: `@assets/volta-t2iopt-card-zh-dark.svg`, `@assets/volta-t2iopt-card-zh-light.svg`, `@assets/volta-t2iopt-card-en-dark.svg`, `@assets/volta-t2iopt-card-en-light.svg`
-- **Activity Signal Generator** → `@scripts/render_activity_signal.py`
+- **Focus & Experience Generator** → `@scripts/make_experience_card.py` → `@assets/focus-experience-zh-dark.svg`, `@assets/focus-experience-zh-light.svg`, `@assets/focus-experience-en-dark.svg`, `@assets/focus-experience-en-light.svg`
+- **Tech Stack Matrix Generator** → `@scripts/make_stack_card.py` → `@assets/tech-stack-zh-dark.svg`, `@assets/tech-stack-zh-light.svg`, `@assets/tech-stack-en-dark.svg`, `@assets/tech-stack-en-light.svg`
+- **Activity Signal Generator** → `@scripts/render_activity_signal.py` → `@assets/activity-signal.svg`, `@assets/activity-signal-light.svg`, `@assets/activity-signal-zh.svg`, `@assets/activity-signal-zh-light.svg`
 
 ## Do's and Don'ts
 

@@ -5,10 +5,7 @@
 
 <div align="center">
 
-[![Email](https://img.shields.io/badge/Email-yangkamboy%40outlook.com-2563EB?style=flat-square&labelColor=0F172A)](mailto:yangkamboy@outlook.com)
-[![GitHub](https://img.shields.io/badge/GitHub-lska367-1E293B?style=flat-square&logo=github&logoColor=white&labelColor=0F172A)](https://github.com/lska367)
-[![Blog](https://img.shields.io/badge/Blog-lska367.github.io-4F46E5?style=flat-square&labelColor=0F172A)](https://lska367.github.io)
-[![Followers](https://img.shields.io/github/followers/lska367?style=flat-square&logo=github&label=Followers&labelColor=0F172A&color=10B981)](https://github.com/lska367?tab=followers)
+[![Email](https://img.shields.io/badge/Email-yangkamboy%40outlook.com-2563EB?style=flat-square&labelColor=0F172A)](mailto:yangkamboy@outlook.com) &nbsp; [![GitHub](https://img.shields.io/badge/GitHub-lska367-1E293B?style=flat-square&logo=github&logoColor=white&labelColor=0F172A)](https://github.com/lska367) &nbsp; [![Blog](https://img.shields.io/badge/Blog-lska367.github.io-4F46E5?style=flat-square&labelColor=0F172A)](https://lska367.github.io) &nbsp; [![Followers](https://img.shields.io/github/followers/lska367?style=flat-square&logo=github&label=Followers&labelColor=0F172A&color=10B981)](https://github.com/lska367?tab=followers)
 
 </div>
 
@@ -45,47 +42,34 @@
 
 <sub>开源项目 · V100 实测最高 6.83× 端到端加速 · [源码仓库 ↗](https://github.com/lska367/volta-t2iopt) · [设计系统 DESIGN.md →](DESIGN.md)</sub>
 
-## 🔭 目前在做
+## 🔭 聚焦与经历
 
-- **广告转化归因与数据链路** — TikTok 广告业务的归因算法迭代与数据链路优化（字节跳动实习）
-- **KV Cache 量化 + 分层调度策略** — 做可复现的系统设计
-- **分布式 LLM 推理与训练** — Ray（Core / Train / Data）、vLLM 源码级调优
-- **Kubernetes 分布式推理部署** — vLLM + Mooncake（KV Cache 跨节点传输）容器化实践
-- **云原生 AI 平台与形式化工程实践** — 双轨多云基础设施（K3s / AWS Go CDK）、高并发多模态网关与 Lean 4 关键系统不变量验证
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/focus-experience-zh-dark.svg">
+  <img src="assets/focus-experience-zh-light.svg" alt="研究聚焦、字节跳动与益普索实习经历及国家励志奖学金" width="100%">
+</picture>
 
-## 💼 工作经历
+## ⚡ 技术栈
 
-- **字节跳动 · 国际化广告与交易部门** — *大数据开发实习生* ｜ `2026.11 –`
-  - 负责 TikTok 广告业务的转化归因算法与数据链路优化
-- **益普索（中国）咨询有限公司 · AI Lab** — *AI 算法实习生* ｜ `2025.12 – 2026.02`
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/tech-stack-zh-dark.svg">
+  <img src="assets/tech-stack-zh-light.svg" alt="技术栈全景：数据工程、LLM 推理优化、分布式与 Agent、后端云原生、存储运维与 Lean 4 形式化验证" width="100%">
+</picture>
 
-## 🌱 技术栈
+## 📊 活跃度信号
 
-| 方向 | 技术 |
-|:--:|:--:|
-| **Data Engineering** | ![Spark](https://img.shields.io/badge/Spark-E25A1C?style=flat-square&logo=apachespark&logoColor=white) ![Flink](https://img.shields.io/badge/Flink-E6526F?style=flat-square&logo=apacheflink&logoColor=white) ![Hive](https://img.shields.io/badge/Hive-FDEE21?style=flat-square&logo=apachehive&logoColor=black) ![Hadoop](https://img.shields.io/badge/Hadoop-66CCFF?style=flat-square&logo=apachehadoop&logoColor=black) ![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square) |
-| **LLM Inference** | ![vLLM](https://img.shields.io/badge/vLLM_%28source--level%29-0080FF?style=flat-square) ![KV Cache](https://img.shields.io/badge/KV_Cache-0A7EA4?style=flat-square) ![Quantization / Scheduling](https://img.shields.io/badge/Quantization_%2F_Scheduling-5C4D7D?style=flat-square) |
-| **Distributed** | ![Ray](https://img.shields.io/badge/Ray_Core_%2F_Train_%2F_Data-028CF0?style=flat-square&logo=ray&logoColor=white) ![Training & Inference](https://img.shields.io/badge/Training_%26_Inference-37474F?style=flat-square) |
-| **Deep Learning** | ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![HF Transformers](https://img.shields.io/badge/HF_Transformers-FF9D00?style=flat-square&logo=huggingface&logoColor=white) ![PEFT](https://img.shields.io/badge/PEFT_%28LoRA_%2F_QLoRA_%2F_P--tuning%29-6B4FBB?style=flat-square) |
-| **LLM Apps** | ![LangChain / LangGraph](https://img.shields.io/badge/LangChain_%2F_LangGraph-1C3C3C?style=flat-square&logo=langchain&logoColor=white) ![Multi-Agent · RAG](https://img.shields.io/badge/Multi--Agent_%C2%B7_RAG-2E8B57?style=flat-square) ![Context Engineering · LLM-as-Judge](https://img.shields.io/badge/Context_Engineering_%C2%B7_LLM--as--Judge-795548?style=flat-square) |
-| **Backend & Cloud-Native** | ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) ![TypeScript / React](https://img.shields.io/badge/TypeScript_%2F_React-3178C6?style=flat-square&logo=typescript&logoColor=white) ![AWS / Go CDK](https://img.shields.io/badge/AWS_%2F_Go_CDK-FF9900?style=flat-square) ![K3s](https://img.shields.io/badge/K3s-FFC61C?style=flat-square&logo=k3s&logoColor=black) ![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white) ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white) ![Lean 4](https://img.shields.io/badge/Lean_4-4B32C3?style=flat-square) |
-| **Storage & Systems** | ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) |
-
-## 📈 活跃度信号
-
-<div align="center">
-
-<img src="assets/activity-signal-zh.svg" alt="贡献信号：近 52 周贡献折线 · GitHub 统计 · 常用语言" width="100%" />
-
-</div>
-
-## 🏆 荣誉
-
-- 东北林业大学 2025 年度 **国家励志奖学金**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-signal-zh.svg">
+  <img src="assets/activity-signal-zh-light.svg" alt="贡献信号：近 52 周贡献折线 · GitHub 统计 · 常用语言" width="100%">
+</picture>
 
 ## 📫 联系
 
-📧 [yangkamboy@outlook.com](mailto:yangkamboy@outlook.com) ｜ 📝 [个人博客](https://lska367.github.io) ｜ 欢迎交流 LLM 推理优化 / 大数据开发相关想法
+<div align="center">
+
+<sub>欢迎交流 LLM 推理优化 / 云原生 AI 基础设施 / 大数据开发 · [yangkamboy@outlook.com](mailto:yangkamboy@outlook.com) · [个人博客 ↗](https://lska367.github.io) · [DESIGN.md →](DESIGN.md)</sub>
+
+</div>
 
 <br/>
 
@@ -102,9 +86,7 @@
 
 ## Hi there 👋 I'm Kai Yang (lska367)
 
-[![Email](https://img.shields.io/badge/Email-yangkamboy%40outlook.com-2563EB?style=flat-square&labelColor=0F172A)](mailto:yangkamboy@outlook.com)
-[![GitHub](https://img.shields.io/badge/GitHub-lska367-1E293B?style=flat-square&logo=github&logoColor=white&labelColor=0F172A)](https://github.com/lska367)
-[![Blog](https://img.shields.io/badge/Blog-lska367.github.io-4F46E5?style=flat-square&labelColor=0F172A)](https://lska367.github.io)
+[![Email](https://img.shields.io/badge/Email-yangkamboy%40outlook.com-2563EB?style=flat-square&labelColor=0F172A)](mailto:yangkamboy@outlook.com) &nbsp; [![GitHub](https://img.shields.io/badge/GitHub-lska367-1E293B?style=flat-square&logo=github&logoColor=white&labelColor=0F172A)](https://github.com/lska367) &nbsp; [![Blog](https://img.shields.io/badge/Blog-lska367.github.io-4F46E5?style=flat-square&labelColor=0F172A)](https://lska367.github.io)
 
 </div>
 
@@ -141,48 +123,34 @@
 
 <sub>Open-source project · Up to 6.83× end-to-end speedup on V100 · [Repository ↗](https://github.com/lska367/volta-t2iopt) · [Design System DESIGN.md →](DESIGN.md)</sub>
 
-## 🔭 Currently
+## 🔭 Focus & Experience
 
-- **Ads conversion attribution & data pipelines** — attribution algorithms and pipeline optimization for TikTok Ads (ByteDance internship)
-- **KV cache quantization + layer-wise scheduling** — reproducible system design
-- **Distributed LLM inference & training** — Ray (Core / Train / Data), vLLM source-level tuning
-- **Kubernetes for distributed inference** — containerized vLLM + Mooncake (cross-node KV cache transfer)
-- **Cloud-native AI platform & formal engineering** — dual-track multi-cloud infrastructure (K3s / AWS Go CDK), high-concurrency multi-modal gateways, and Lean 4 invariant verification
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/focus-experience-en-dark.svg">
+  <img src="assets/focus-experience-en-light.svg" alt="Current focus, internships at ByteDance and Ipsos, and National Inspirational Scholarship" width="100%">
+</picture>
 
-## 💼 Experience
+## ⚡ Tech Stack
 
-- **ByteDance · International Ads & Transactions** — *Big Data Development Intern* ｜ `2026.11 –`
-  - Conversion attribution algorithms and data pipeline optimization for TikTok Ads
-- **Ipsos (China) · AI Lab** — *AI Algorithm Intern* ｜ `2025.12 – 2026.02`
-
-## 🌱 Tech Stack
-
-| Area | Stack |
-|:--:|:--:|
-| **Data Engineering** | ![Spark](https://img.shields.io/badge/Spark-E25A1C?style=flat-square&logo=apachespark&logoColor=white) ![Flink](https://img.shields.io/badge/Flink-E6526F?style=flat-square&logo=apacheflink&logoColor=white) ![Hive](https://img.shields.io/badge/Hive-FDEE21?style=flat-square&logo=apachehive&logoColor=black) ![Hadoop](https://img.shields.io/badge/Hadoop-66CCFF?style=flat-square&logo=apachehadoop&logoColor=black) ![SQL](https://img.shields.io/badge/SQL-336791?style=flat-square) |
-| **LLM Inference** | ![vLLM](https://img.shields.io/badge/vLLM_%28source--level%29-0080FF?style=flat-square) ![KV Cache](https://img.shields.io/badge/KV_Cache-0A7EA4?style=flat-square) ![Quantization / Scheduling](https://img.shields.io/badge/Quantization_%2F_Scheduling-5C4D7D?style=flat-square) |
-| **Distributed** | ![Ray](https://img.shields.io/badge/Ray_Core_%2F_Train_%2F_Data-028CF0?style=flat-square&logo=ray&logoColor=white) ![Training & Inference](https://img.shields.io/badge/Training_%26_Inference-37474F?style=flat-square) |
-| **Deep Learning** | ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) ![HF Transformers](https://img.shields.io/badge/HF_Transformers-FF9D00?style=flat-square&logo=huggingface&logoColor=white) ![PEFT](https://img.shields.io/badge/PEFT_%28LoRA_%2F_QLoRA_%2F_P--tuning%29-6B4FBB?style=flat-square) |
-| **LLM Apps** | ![LangChain / LangGraph](https://img.shields.io/badge/LangChain_%2F_LangGraph-1C3C3C?style=flat-square&logo=langchain&logoColor=white) ![Multi-Agent · RAG](https://img.shields.io/badge/Multi--Agent_%C2%B7_RAG-2E8B57?style=flat-square) ![Context Engineering · LLM-as-Judge](https://img.shields.io/badge/Context_Engineering_%C2%B7_LLM--as--Judge-795548?style=flat-square) |
-| **Backend & Cloud-Native** | ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) ![TypeScript / React](https://img.shields.io/badge/TypeScript_%2F_React-3178C6?style=flat-square&logo=typescript&logoColor=white) ![AWS / Go CDK](https://img.shields.io/badge/AWS_%2F_Go_CDK-FF9900?style=flat-square) ![K3s](https://img.shields.io/badge/K3s-FFC61C?style=flat-square&logo=k3s&logoColor=black) ![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white) ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white) ![Lean 4](https://img.shields.io/badge/Lean_4-4B32C3?style=flat-square) |
-| **Storage & Systems** | ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/tech-stack-en-dark.svg">
+  <img src="assets/tech-stack-en-light.svg" alt="Technical Stack Matrix: Data Engineering, LLM Inference, Distributed & Agents, Backend & Cloud, Storage & Systems, Formal & Craft" width="100%">
+</picture>
 
 ## 📊 Activity Signal
 
-<div align="center">
-
-<img src="assets/activity-signal.svg" alt="Contribution signal: 52-week line chart · GitHub stats · most used languages" width="100%" />
-
-
-</div>
-
-## 🏆 Honors
-
-- Northeast Forestry University **National Inspirational Scholarship** (2025)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-signal.svg">
+  <img src="assets/activity-signal-light.svg" alt="Contribution signal: 52-week line chart · GitHub stats · most used languages" width="100%">
+</picture>
 
 ## 📫 Contact
 
-📧 [yangkamboy@outlook.com](mailto:yangkamboy@outlook.com) ｜ 📝 [Blog](https://lska367.github.io) ｜ Open to discuss LLM inference optimization / big data engineering
+<div align="center">
+
+<sub>Open to discuss LLM inference optimization / cloud-native AI infra / big data engineering · [yangkamboy@outlook.com](mailto:yangkamboy@outlook.com) · [Blog ↗](https://lska367.github.io) · [DESIGN.md →](DESIGN.md)</sub>
+
+</div>
 
 ---
 
@@ -192,8 +160,8 @@
 
 <div align="center">
 
-<sub>© 2026 Kai Yang · 杨锴</sub>
+<sub>© 2026 Kai Yang · 杨锴 · Obsidian Telemetry Blueprint</sub>
 
-![Profile Views](https://komarev.com/ghpvc/?username=lska367&style=flat-square&color=2563EB&label=profile+views)
+![Profile Views](https://komarev.com/ghpvc/?username=lska367&style=flat-square&labelColor=0F172A&color=2563EB&label=profile+views)
 
 </div>

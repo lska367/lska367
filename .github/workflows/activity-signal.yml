@@ -1,7 +1,7 @@
 name: Activity Signal
 
-# Regenerates assets/activity-signal*.svg (contribution line chart + stats +
-# language bar) from the GitHub APIs. Nothing third-party renders the image, so
+# Regenerates assets/activity-signal*.svg (dark + light, EN + ZH) from the
+# GitHub APIs using DESIGN.md tokens. Nothing third-party renders the image, so
 # a dead public instance can never break the profile; if a run fails, the last
 # good SVG stays committed.
 
@@ -11,6 +11,7 @@ on:
   workflow_dispatch: {}
   push:
     paths:
+      - DESIGN.md
       - scripts/render_activity_signal.py
       - .github/workflows/activity-signal.yml
 
@@ -31,12 +32,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Render charts
+      - name: Render charts (dark + light, EN + ZH)
         env:
-          GITHUB_TOKEN: ${{ github.token }} # raises rate limits; enables the GraphQL source
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python scripts/render_activity_signal.py --username lska367 --lang en --out assets/activity-signal.svg
-          python scripts/render_activity_signal.py --username lska367 --lang zh --out assets/activity-signal-zh.svg
+          python scripts/render_activity_signal.py --username lska367 --lang en --theme dark --out assets/activity-signal.svg
+          python scripts/render_activity_signal.py --username lska367 --lang en --theme light --out assets/activity-signal-light.svg
+          python scripts/render_activity_signal.py --username lska367 --lang zh --theme dark --out assets/activity-signal-zh.svg
+          python scripts/render_activity_signal.py --username lska367 --lang zh --theme light --out assets/activity-signal-zh-light.svg
 
       - name: Commit refreshed SVG
         run: |

@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""Render the "Activity Signal" section of the profile README as a static SVG.
+"""Render the "Activity Signal" section of the profile README as static SVGs.
 
-Output style: contribution line/area chart (last 52 weeks) + 2x2 stats grid +
-language bar. Data sources are public HTTP endpoints; no third-party image
-service is involved, so the picture cannot break when someone's Vercel
-instance dies. The committed SVG is refreshed by .github/workflows/activity-signal.yml.
+Styled under DESIGN.md (Obsidian Telemetry Blueprint): matched dark/light
+1280px frames, cobalt-to-violet top rail, crisp tabular metrics, and
+collision-free X-axis month labels. The committed SVGs are refreshed daily by
+.github/workflows/activity-signal.yml.
 
 Usage:
-    render_activity_signal.py --username lska367 --lang en --out assets/activity-signal.svg
+    render_activity_signal.py --username lska367 --lang en --theme dark --out assets/activity-signal.svg
 
-Exit code is non-zero when the data needed for the chart is unavailable, which
-keeps the previous (still correct) SVG in place instead of publishing a blank one.
+Exit code is non-zero when live data is unavailable, keeping the previous SVG intact.
 """
 
 from __future__ import annotations
@@ -20,16 +19,20 @@ import datetime as dt
 import json
 import math
 import os
+import re
 import sys
 import time
 import urllib.error
 import urllib.request
 from collections import OrderedDict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DESIGN_MD = ROOT / "DESIGN.md"
 
 API = "https://api.github.com"
 CONTRIB_API = "https://github-contributions-api.jogruber.de/v4/{user}?y=1"
 
-# GitHub Linguist colors for the language bar / legend dots.
 LANG_COLORS = {
     "Python": "#3572A5", "TypeScript": "#3178c6", "JavaScript": "#f1e05a",
     "HTML": "#e34c26", "CSS": "#663399", "Vue": "#41B883", "C": "#555555",
@@ -38,29 +41,45 @@ LANG_COLORS = {
     "Makefile": "#427819", "Jupyter Notebook": "#DA5B0B", "Lua": "#000080",
     "CUDA": "#3A4E6A", "PowerShell": "#012456", "Ruby": "#701516",
     "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "R": "#358a7b",
-    "MATLAB": "#e16737", "Perl": "#0298c3", "Scala": "#c22d40",
+    "MATLAB": "#e16737", "Perl": "#0298c3", "Scala": "#c22d40", "Svelte": "#ff3e00",
 }
 FALLBACK_COLORS = ["#8b949e", "#a5d6ff", "#d2a8ff", "#ffa657", "#7ee787", "#ff7b72"]
 
-ACCENT = "#36BCF7"
-BG = "#0d1117"
-BORDER = "#21262d"
-TEXT = "#e6edf3"
-MUTED = "#8b949e"
+DEFAULT_THEMES = {
+    "dark": {
+        "bg-from": "#0B1220", "bg-to": "#101C33", "surface": "#111B2E",
+        "surface-elevated": "#16233B", "border": "#1E3050", "border-strong": "#2B436E",
+        "on-surface": "#F1F5F9", "on-surface-secondary": "#CBD5E1", "on-surface-muted": "#94A3B8",
+        "primary": "#38BDF8", "secondary": "#818CF8",
+        "accent-cobalt": "#2563EB", "accent-indigo": "#4F46E5", "accent-violet": "#8B5CF6",
+        "status-live": "#34D399", "pill-bg": "#13223A", "pill-text": "#93C5FD", "dot": "#FFFFFF",
+    },
+    "light": {
+        "bg-from": "#F8FAFF", "bg-to": "#EBF2FF", "surface": "#FFFFFF",
+        "surface-elevated": "#F1F5FD", "border": "#CBD5E1", "border-strong": "#94A3B8",
+        "on-surface": "#0F172A", "on-surface-secondary": "#334155", "on-surface-muted": "#475569",
+        "primary": "#1D4ED8", "secondary": "#4F46E5",
+        "accent-cobalt": "#2563EB", "accent-indigo": "#4F46E5", "accent-violet": "#7C3AED",
+        "status-live": "#047857", "pill-bg": "#EFF6FF", "pill-text": "#1E40AF", "dot": "#0B1220",
+    },
+}
 
-UI_FONT = ("'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',"
-           "'Noto Sans CJK SC','Source Han Sans SC','Droid Sans Fallback',"
-           "Helvetica,Arial,sans-serif")
+UI_FONT = (
+    "'Segoe UI', -apple-system, 'PingFang SC', 'Hiragino Sans GB', "
+    "'Microsoft YaHei', 'Noto Sans CJK SC', 'Droid Sans Fallback', "
+    "Ubuntu, Helvetica, Arial, sans-serif"
+)
+MONO_FONT = "'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace"
 
-MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
-             "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-MONTHS_ZH = ["1月", "2月", "3月", "4月", "5月", "6月",
-             "7月", "8月", "9月", "10月", "11月", "12月"]
+MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+MONTHS_ZH = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"]
 
 I18N = {
     "en": {
+        "eyebrow": "TELEMETRY  ·  GITHUB ACTIVITY SIGNAL",
+        "header_title": "52-Week Contribution & Repository Telemetry",
         "chart_title": "Contribution Signal",
-        "chart_sub": "{n} contributions in the last 52 weeks",
+        "chart_sub": "{n} contributions across the last 52 weeks",
         "stats_title": "{user}'s GitHub Stats",
         "stats_title_short": "GitHub Stats",
         "langs_title": "Most Used Languages",
@@ -68,6 +87,8 @@ I18N = {
         "followers": "Followers", "following": "Following",
     },
     "zh": {
+        "eyebrow": "TELEMETRY  ·  GITHUB 活跃度信号",
+        "header_title": "近 52 周贡献曲线与仓库统计",
         "chart_title": "贡献信号",
         "chart_sub": "近 52 周共 {n} 次贡献",
         "stats_title": "{user} 的 GitHub 统计",
@@ -78,16 +99,46 @@ I18N = {
     },
 }
 
+CTX: dict = {}
+STAMP = ""
+PAL: dict[str, str] = {}
+THEME = "dark"
+
+
+def load_palette(theme: str) -> dict[str, str]:
+    pal = dict(DEFAULT_THEMES[theme])
+    if not DESIGN_MD.exists():
+        return pal
+    text = DESIGN_MD.read_text(encoding="utf-8")
+    sec_match = re.search(r"##\s+Colors\b.*?```yaml\s*\n(.*?)```", text, flags=re.DOTALL)
+    if not sec_match:
+        return pal
+    current_group = None
+    in_colors = False
+    for raw in sec_match.group(1).splitlines():
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        indent = len(raw) - len(raw.lstrip(" "))
+        line = raw.strip()
+        if indent == 0:
+            in_colors = line == "colors:"
+            current_group = None
+            continue
+        if not in_colors:
+            continue
+        if indent == 2:
+            current_group = line[:-1] if line in ("dark:", "light:") else None
+        elif indent == 4 and current_group == theme:
+            m = re.match(r'^([a-z0-9-]+):\s*"([^"]+)"\s*$', line)
+            if m:
+                pal[m.group(1)] = m.group(2)
+    return pal
+
 
 # --------------------------------------------------------------------------- #
 # HTTP
 # --------------------------------------------------------------------------- #
 def http_json(url: str, *, timeout: int = 25, payload=None, attempts: int = 3):
-    """Fetch JSON with backoff.
-
-    GitHub answers 403 once the rate budget is spent. That has to fail loudly: a
-    silently truncated response would be baked into the committed chart.
-    """
     last: Exception = RuntimeError(f"no attempt made for {url}")
     for i in range(attempts):
         headers = {
@@ -128,7 +179,6 @@ def github_token():
 
 
 def _bucket_weeks(days, weeks):
-    """[(date, count)] -> (Monday-aligned week starts, weekly totals, window total)."""
     buckets: "OrderedDict[dt.date, int]" = OrderedDict()
     for d, c in days:
         monday = d - dt.timedelta(days=d.weekday())
@@ -138,7 +188,6 @@ def _bucket_weeks(days, weeks):
 
 
 def _weekly_graphql(user: str, weeks: int):
-    """Official source: needs any valid token (public data, no special scope)."""
     now = dt.datetime.now(dt.timezone.utc)
     data = http_json(f"{API}/graphql", payload={
         "query": (
@@ -155,18 +204,17 @@ def _weekly_graphql(user: str, weeks: int):
     if data.get("errors"):
         raise RuntimeError(data["errors"][0].get("message", "graphql error"))
     cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-    days = []
-    for week in cal["weeks"]:
-        for item in week["contributionDays"]:
-            days.append((dt.date.fromisoformat(item["date"]),
-                         int(item.get("contributionCount", 0) or 0)))
+    days = [
+        (dt.date.fromisoformat(item["date"]), int(item.get("contributionCount", 0) or 0))
+        for week in cal["weeks"]
+        for item in week["contributionDays"]
+    ]
     if not days:
         raise RuntimeError("graphql returned an empty calendar")
     return _bucket_weeks(days, weeks)
 
 
 def _weekly_jogruber(user: str, weeks: int):
-    """Token-free fallback: public mirror of the contribution calendar."""
     payload = http_json(CONTRIB_API.format(user=user))
     days = []
     for item in payload.get("contributions", []):
@@ -181,8 +229,9 @@ def _weekly_jogruber(user: str, weeks: int):
 
 
 def fetch_weekly(user: str, weeks: int = 52):
-    sources = ([] if not github_token() else [("graphql", _weekly_graphql)]) + \
-              [("contributions-api", _weekly_jogruber)]
+    sources = ([] if not github_token() else [("graphql", _weekly_graphql)]) + [
+        ("contributions-api", _weekly_jogruber)
+    ]
     problems = []
     for name, fn in sources:
         try:
@@ -202,16 +251,13 @@ def fetch_stats(user: str):
         if not chunk:
             break
         repos.extend(chunk)
-        if len(chunk) < 100:
+        if len(chunk) < 100 or page >= 10:
             break
         page += 1
-        if page > 10:
-            break
 
     stars = sum(int(r.get("stargazers_count", 0)) for r in repos)
     langs: "dict[str, int]" = {}
     for r in repos:
-        # Deliberately not swallowed: a missing repo would skew the language bar.
         for name, size in http_json(r["languages_url"]).items():
             langs[name] = langs.get(name, 0) + int(size)
     return {
@@ -224,208 +270,304 @@ def fetch_stats(user: str):
 
 
 # --------------------------------------------------------------------------- #
-# SVG helpers
+# SVG Helpers
 # --------------------------------------------------------------------------- #
 def esc(s) -> str:
-    return (str(s).replace("&", "&amp;").replace("<", "&lt;")
-            .replace(">", "&gt;").replace('"', "&quot;"))
+    return (
+        str(s).replace("&", "&amp;").replace("<", "&lt;")
+        .replace(">", "&gt;").replace('"', "&quot;")
+    )
 
 
 def fmt_int(n: int) -> str:
     return f"{n:,}"
 
 
-def nice_max(v: int):
-    """Axis ceiling that splits into exactly two halves (0 / mid / max)."""
+def nice_max(v: int) -> int:
     if v <= 0:
         return 4
-    for cand in (4, 6, 10, 20, 30, 50, 100, 150, 200, 300, 500, 1000,
-                 1500, 2000, 3000, 5000, 10000):
+    for cand in (4, 6, 10, 20, 30, 50, 100, 150, 200, 300, 500, 1000, 1500, 2000, 3000, 5000):
         if v <= cand:
             return cand
     return int(math.ceil(v / 5000.0) * 5000)
 
 
-def card(x, y, w, h) -> str:
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" '
-            f'fill="{BG}" stroke="{BORDER}" stroke-width="1"/>')
-
-
-def title(x, y, text, size=19) -> str:
-    return (f'<text x="{x}" y="{y}" font-family="{UI_FONT}" font-size="{size}" '
-            f'font-weight="700" fill="{ACCENT}">{esc(text)}</text>')
-
-
-def small(x, y, text, anchor="start", fill=MUTED, size=12) -> str:
-    return (f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="{UI_FONT}" '
-            f'font-size="{size}" fill="{fill}">{esc(text)}</text>')
+def panel(x: float, y: float, w: float, h: float, accent: str) -> str:
+    return (
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" '
+        f'fill="{PAL["surface"]}" stroke="{PAL["border"]}" stroke-width="1"/>'
+        f'<rect x="{x + 20}" y="{y}" width="28" height="2" rx="1" fill="{accent}"/>'
+    )
 
 
 def text_w(s: str, size: float) -> float:
-    """Rough advance width: CJK glyphs ~1em, latin ~0.56em (good enough to avoid overlap)."""
-    return sum(size * (1.0 if ord(c) > 0x2E80 else 0.56) for c in s)
+    return sum(size * (1.02 if ord(c) > 0x2E80 else 0.58) for c in s)
 
 
 # --------------------------------------------------------------------------- #
 # Sections
 # --------------------------------------------------------------------------- #
-def build_chart(x, y, w, h, mondays, series, total, lang):
+def build_chart(x: float, y: float, w: float, h: float, mondays, series, total, lang: str) -> str:
     months = MONTHS_ZH if lang == "zh" else MONTHS_EN
-    out = [card(x, y, w, h)]
-    pad = 20
-    out.append(title(x + pad, y + 36, CTX["chart_title"]))
-    out.append(small(x + pad, y + 58, CTX["chart_sub"].format(n=fmt_int(total)), size=13))
-    out.append(small(x + w - pad, y + 36, STAMP, anchor="end"))
+    pad = 24
+    out = [panel(x, y, w, h, PAL["primary"])]
+    out.append(
+        f'<text x="{x + pad}" y="{y + 34}" font-family="{UI_FONT}" font-size="16" '
+        f'font-weight="700" fill="{PAL["on-surface"]}">{esc(CTX["chart_title"])}</text>'
+    )
+    out.append(
+        f'<text x="{x + pad}" y="{y + 55}" font-family="{UI_FONT}" font-size="13" '
+        f'fill="{PAL["on-surface-muted"]}">{esc(CTX["chart_sub"].format(n=fmt_int(total)))}</text>'
+    )
+    out.append(
+        f'<text x="{x + w - pad}" y="{y + 34}" text-anchor="end" font-family="{MONO_FONT}" '
+        f'font-size="11" fill="{PAL["on-surface-muted"]}">{esc(STAMP)}</text>'
+    )
 
-    pl, pr = x + 62, x + w - pad
-    pt, pb = y + 82, y + h - 46
+    pl, pr = x + 64, x + w - pad
+    pt, pb = y + 80, y + h - 42
     ymax = nice_max(max(series) if series else 0)
     ticks = 2
 
-    def px(i):
-        n = max(1, len(series) - 1)
-        return pl + (pr - pl) * i / n
+    def px(i: int) -> float:
+        return pl + (pr - pl) * i / max(1, len(series) - 1)
 
-    def py(v):
+    def py(v: float) -> float:
         return pb - (pb - pt) * (v / ymax)
 
     for t in range(ticks + 1):
         val = ymax * t / ticks
         yy = py(val)
-        out.append(f'<line x1="{pl}" y1="{yy:.1f}" x2="{pr}" y2="{yy:.1f}" '
-                   f'stroke="{BORDER}" stroke-width="1" opacity="{0.55 if t else 1}"/>')
-        out.append(small(pl - 10, yy + 4, f"{val:g}", anchor="end", size=11))
+        out.append(
+            f'<line x1="{pl}" y1="{yy:.1f}" x2="{pr}" y2="{yy:.1f}" '
+            f'stroke="{PAL["border"]}" stroke-width="1" '
+            f'stroke-dasharray="{"" if t == 0 else "3 4"}" opacity="{1 if t == 0 else 0.7}"/>'
+        )
+        out.append(
+            f'<text x="{pl - 12}" y="{yy + 4:.1f}" text-anchor="end" '
+            f'font-family="{MONO_FONT}" font-size="11" fill="{PAL["on-surface-muted"]}">{val:g}</text>'
+        )
 
     pts = " ".join(f"{px(i):.1f},{py(v):.1f}" for i, v in enumerate(series))
     out.append(
         f'<path d="M {pl},{pb} L ' + " L ".join(pts.split()) + f' L {pr},{pb} Z" '
-        f'fill="url(#areaGrad)" opacity="0.45"/>'
+        f'fill="url(#areaGrad)"/>'
     )
-    out.append(f'<polyline points="{pts}" fill="none" stroke="{ACCENT}" stroke-width="2" '
-               f'stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>')
+    out.append(
+        f'<polyline points="{pts}" fill="none" stroke="{PAL["primary"]}" stroke-width="2.2" '
+        f'stroke-linejoin="round" stroke-linecap="round"/>'
+    )
+    # Highlight dots only on non-zero peaks or last point to keep chart clean
     for i, v in enumerate(series):
-        out.append(f'<circle cx="{px(i):.1f}" cy="{py(v):.1f}" r="2.6" fill="{ACCENT}"/>')
+        if v > 0 or i == len(series) - 1:
+            r = "3.4" if v == max(series) and v > 0 else "2.4"
+            fill = PAL["status-live"] if v == max(series) and v > 0 else PAL["primary"]
+            out.append(f'<circle cx="{px(i):.1f}" cy="{py(v):.1f}" r="{r}" fill="{fill}"/>')
 
+    # Collision-free X-axis month labels
     last_key = None
+    last_right_x = -1e9
     for i, m in enumerate(mondays):
         key = (m.year, m.month)
         if key == last_key:
             continue
         last_key = key
         lab = months[m.month - 1]
-        if m.month == 1 or i == 0:
-            lab = f"{lab} {m.year}"
-        out.append(small(min(px(i), pr - 14), pb + 22, lab, size=11))
+        if m.month == 1:
+            lab = f"{m.year} {lab}" if lang == "zh" else f"{lab} {m.year}"
+        lw = text_w(lab, 11)
+        lx = max(pl, min(px(i), pr - lw))
+        if lx < last_right_x + 18:
+            continue
+        last_right_x = lx + lw
+        out.append(
+            f'<text x="{lx:.1f}" y="{pb + 22}" font-family="{MONO_FONT}" '
+            f'font-size="11" fill="{PAL["on-surface-muted"]}">{esc(lab)}</text>'
+        )
     return "".join(out)
 
 
-def build_stats(x, y, w, h, stats, user):
-    out = [card(x, y, w, h)]
-    pad = 20
+def build_stats(x: float, y: float, w: float, h: float, stats: dict, user: str) -> str:
+    pad = 24
+    out = [panel(x, y, w, h, PAL["status-live"])]
     full = CTX["stats_title"].format(user=user)
     short = CTX["stats_title_short"]
-    # Narrow cards: the timestamp wins, so drop the username rather than collide.
-    head = full if text_w(full, 18) + text_w(STAMP, 11) + 24 <= w - 2 * pad else short
-    out.append(title(x + pad, y + 36, head, size=18))
-    out.append(small(x + w - pad, y + 35, STAMP, anchor="end", size=11))
-    out.append(f'<line x1="{x + pad}" y1="{y + 50}" x2="{x + w - pad}" y2="{y + 50}" '
-               f'stroke="{BORDER}" stroke-width="1"/>')
+    head = full if text_w(full, 16) + text_w(STAMP, 10.5) + 28 <= w - 2 * pad else short
+    out.append(
+        f'<text x="{x + pad}" y="{y + 34}" font-family="{UI_FONT}" font-size="16" '
+        f'font-weight="700" fill="{PAL["on-surface"]}">{esc(head)}</text>'
+    )
+    out.append(
+        f'<text x="{x + w - pad}" y="{y + 34}" text-anchor="end" font-family="{MONO_FONT}" '
+        f'font-size="10.5" fill="{PAL["on-surface-muted"]}">{esc(STAMP)}</text>'
+    )
+    out.append(
+        f'<line x1="{x + pad}" y1="{y + 48}" x2="{x + w - pad}" y2="{y + 48}" '
+        f'stroke="{PAL["border"]}" stroke-width="1" opacity="0.65"/>'
+    )
 
     cells = [
-        (CTX["stars"], fmt_int(stats["stars"])),
-        (CTX["repos"], fmt_int(stats["public_repos"])),
-        (CTX["followers"], fmt_int(stats["followers"])),
-        (CTX["following"], fmt_int(stats["following"])),
+        (CTX["stars"], fmt_int(stats["stars"]), PAL["primary"]),
+        (CTX["repos"], fmt_int(stats["public_repos"]), PAL["on-surface"]),
+        (CTX["followers"], fmt_int(stats["followers"]), PAL["status-live"]),
+        (CTX["following"], fmt_int(stats["following"]), PAL["secondary"]),
     ]
     col_w = (w - 2 * pad) / 2
-    for i, (lab, val) in enumerate(cells):
+    for i, (lab, val, col) in enumerate(cells):
         cx = x + pad + (i % 2) * col_w
-        cy = y + 84 + (i // 2) * 84
-        out.append(f'<circle cx="{cx + 6}" cy="{cy - 5}" r="5" fill="{ACCENT}"/>')
-        out.append(small(cx + 20, cy, lab, fill=MUTED, size=13))
-        out.append(f'<text x="{cx + 20}" y="{cy + 36}" font-family="{UI_FONT}" '
-                   f'font-size="28" font-weight="700" fill="{TEXT}">{esc(val)}</text>')
+        cy = y + 80 + (i // 2) * 80
+        out.append(f'<circle cx="{cx + 5}" cy="{cy - 4}" r="3.5" fill="{col}"/>')
+        out.append(
+            f'<text x="{cx + 16}" y="{cy}" font-family="{UI_FONT}" font-size="12.5" '
+            f'fill="{PAL["on-surface-muted"]}">{esc(lab)}</text>'
+        )
+        out.append(
+            f'<text x="{cx + 16}" y="{cy + 36}" font-family="{MONO_FONT}" font-size="30" '
+            f'font-weight="700" letter-spacing="-0.02em" fill="{col}">{esc(val)}</text>'
+        )
     return "".join(out)
 
 
-def build_langs(x, y, w, h, langs):
-    out = [card(x, y, w, h)]
-    pad = 20
-    out.append(title(x + pad, y + 36, CTX["langs_title"], size=18))
-    out.append(small(x + w - pad, y + 35, STAMP, anchor="end", size=11))
-    out.append(f'<line x1="{x + pad}" y1="{y + 50}" x2="{x + w - pad}" y2="{y + 50}" '
-               f'stroke="{BORDER}" stroke-width="1"/>')
+def build_langs(x: float, y: float, w: float, h: float, langs: list) -> str:
+    pad = 24
+    out = [panel(x, y, w, h, PAL["secondary"])]
+    out.append(
+        f'<text x="{x + pad}" y="{y + 34}" font-family="{UI_FONT}" font-size="16" '
+        f'font-weight="700" fill="{PAL["on-surface"]}">{esc(CTX["langs_title"])}</text>'
+    )
+    out.append(
+        f'<text x="{x + w - pad}" y="{y + 34}" text-anchor="end" font-family="{MONO_FONT}" '
+        f'font-size="10.5" fill="{PAL["on-surface-muted"]}">{esc(STAMP)}</text>'
+    )
+    out.append(
+        f'<line x1="{x + pad}" y1="{y + 48}" x2="{x + w - pad}" y2="{y + 48}" '
+        f'stroke="{PAL["border"]}" stroke-width="1" opacity="0.65"/>'
+    )
 
-    bar_y, bar_h = y + 68, 14
+    bar_y, bar_h = y + 66, 12
+    bar_w = w - 2 * pad
     total = sum(sz for _, sz in langs) or 1
-    clip = f"langClip{int(x)}"
-    out.append(f'<defs><clipPath id="{clip}"><rect x="{x + pad}" y="{bar_y}" '
-               f'width="{w - 2 * pad}" height="{bar_h}" rx="7"/></clipPath></defs>')
-    out.append(f'<rect x="{x + pad}" y="{bar_y}" width="{w - 2 * pad}" height="{bar_h}" '
-               f'rx="7" fill="{BORDER}"/>')
+    clip = f"langClip-{THEME}-{int(x)}"
+    out.append(
+        f'<clipPath id="{clip}"><rect x="{x + pad}" y="{bar_y}" width="{bar_w}" '
+        f'height="{bar_h}" rx="6"/></clipPath>'
+    )
+    out.append(
+        f'<rect x="{x + pad}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="6" '
+        f'fill="{PAL["surface-elevated"]}"/>'
+    )
     segs, cursor = [], float(x + pad)
     for i, (name, size) in enumerate(langs):
-        width = (w - 2 * pad) * size / total
+        width = bar_w * size / total
         color = LANG_COLORS.get(name) or FALLBACK_COLORS[i % len(FALLBACK_COLORS)]
-        segs.append(f'<rect x="{cursor:.2f}" y="{bar_y}" width="{width + 0.6:.2f}" '
-                    f'height="{bar_h}" fill="{color}"/>')
+        segs.append(
+            f'<rect x="{cursor:.2f}" y="{bar_y}" width="{width + 0.6:.2f}" '
+            f'height="{bar_h}" fill="{color}"/>'
+        )
         cursor += width
     out.append(f'<g clip-path="url(#{clip})">{"".join(segs)}</g>')
 
-    col_w = (w - 2 * pad) / 2
+    col_w = bar_w / 2
     for i, (name, size) in enumerate(langs):
         color = LANG_COLORS.get(name) or FALLBACK_COLORS[i % len(FALLBACK_COLORS)]
         cx = x + pad + (i % 2) * col_w
-        cy = y + 118 + (i // 2) * 34
+        cy = y + 112 + (i // 2) * 32
         pct = size * 100.0 / total
-        out.append(f'<circle cx="{cx + 6}" cy="{cy - 4}" r="5.5" fill="{color}"/>')
-        out.append(f'<text x="{cx + 20}" y="{cy}" font-family="{UI_FONT}" font-size="13" '
-                   f'font-weight="700" fill="{TEXT}">{esc(name)}</text>')
-        out.append(small(cx + col_w - 14, cy, f"{pct:.1f}%", anchor="end", size=12))
+        out.append(f'<circle cx="{cx + 5}" cy="{cy - 4}" r="4.5" fill="{color}"/>')
+        out.append(
+            f'<text x="{cx + 18}" y="{cy}" font-family="{UI_FONT}" font-size="13" '
+            f'font-weight="600" fill="{PAL["on-surface-secondary"]}">{esc(name)}</text>'
+        )
+        out.append(
+            f'<text x="{cx + col_w - 18}" y="{cy}" text-anchor="end" font-family="{MONO_FONT}" '
+            f'font-size="12" fill="{PAL["on-surface-muted"]}">{pct:.1f}%</text>'
+        )
     return "".join(out)
 
 
-# --------------------------------------------------------------------------- #
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--username", default="lska367")
     ap.add_argument("--lang", choices=["en", "zh"], default="en")
+    ap.add_argument("--theme", choices=["dark", "light"], default="dark")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--width", type=int, default=900)
+    ap.add_argument("--width", type=int, default=1280)
     args = ap.parse_args()
 
-    global CTX, STAMP
+    global CTX, STAMP, PAL, THEME
     CTX = I18N[args.lang]
+    THEME = args.theme
+    PAL = load_palette(args.theme)
     STAMP = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     mondays, series, total = fetch_weekly(args.username)
     stats = fetch_stats(args.username)
 
-    W, pad = args.width, 16
+    W = args.width
+    pad = 40
     inner = W - 2 * pad
-    left_w = inner * 0.5 - 6
-    right_w = inner - left_w - 12
-    chart_h, cards_h = 300, 250
-    H = pad + chart_h + 16 + cards_h + pad
+    gap = 16
+    left_w = (inner - gap) / 2
+    right_w = inner - left_w - gap
+    header_h = 84
+    chart_h, cards_h = 264, 232
+    H = header_h + chart_h + gap + cards_h + 24
+
+    dot_op = "0.045" if THEME == "dark" else "0.05"
+    glow_op = "0.20" if THEME == "dark" else "0.14"
+    area_top_op = "0.34" if THEME == "dark" else "0.22"
 
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
         f'viewBox="0 0 {W} {H}" role="img" aria-label="Activity signal">',
-        "<defs><linearGradient id=\"areaGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">"
-        f'<stop offset="0%" stop-color="{ACCENT}" stop-opacity="0.75"/>'
-        f'<stop offset="100%" stop-color="{ACCENT}" stop-opacity="0.05"/>'
-        "</linearGradient></defs>",
-        build_chart(pad, pad, inner, chart_h, mondays, series, total, args.lang),
-        build_stats(pad, pad + chart_h + 16, left_w, cards_h, stats, args.username),
-        build_langs(pad + left_w + 12, pad + chart_h + 16, right_w, cards_h,
-                    stats["langs"]),
+        "<defs>",
+        f'<clipPath id="frame-clip"><rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14"/></clipPath>',
+        f'<linearGradient id="bg" x1="0" y1="0" x2="{W}" y2="{H}" gradientUnits="userSpaceOnUse">'
+        f'<stop offset="0" stop-color="{PAL["bg-from"]}"/>'
+        f'<stop offset="1" stop-color="{PAL["bg-to"]}"/></linearGradient>',
+        f'<linearGradient id="top-rail" x1="0" y1="0" x2="{W}" y2="0" gradientUnits="userSpaceOnUse">'
+        f'<stop offset="0" stop-color="{PAL["accent-cobalt"]}"/>'
+        f'<stop offset="0.5" stop-color="{PAL["accent-indigo"]}"/>'
+        f'<stop offset="1" stop-color="{PAL["accent-violet"]}"/></linearGradient>',
+        f'<radialGradient id="glow-a" cx="0.5" cy="0.5" r="0.5">'
+        f'<stop offset="0" stop-color="{PAL["accent-cobalt"]}" stop-opacity="{glow_op}"/>'
+        f'<stop offset="1" stop-color="{PAL["accent-cobalt"]}" stop-opacity="0"/></radialGradient>',
+        f'<radialGradient id="glow-b" cx="0.5" cy="0.5" r="0.5">'
+        f'<stop offset="0" stop-color="{PAL["accent-violet"]}" stop-opacity="{glow_op}"/>'
+        f'<stop offset="1" stop-color="{PAL["accent-violet"]}" stop-opacity="0"/></radialGradient>',
+        f'<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">'
+        f'<circle cx="1.5" cy="1.5" r="1.15" fill="{PAL["dot"]}" opacity="{dot_op}"/></pattern>',
+        '<linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0%" stop-color="{PAL["primary"]}" stop-opacity="{area_top_op}"/>'
+        f'<stop offset="100%" stop-color="{PAL["primary"]}" stop-opacity="0.01"/>'
+        '</linearGradient>',
+        "</defs>",
+        '<g clip-path="url(#frame-clip)">',
+        f'<rect width="{W}" height="{H}" fill="url(#bg)"/>',
+        f'<circle cx="{W - 140}" cy="30" r="320" fill="url(#glow-a)"/>',
+        f'<circle cx="200" cy="{H - 20}" r="280" fill="url(#glow-b)"/>',
+        f'<rect width="{W}" height="{H}" fill="url(#dots)"/>',
+        f'<rect x="0" y="0" width="{W}" height="3" fill="url(#top-rail)"/>',
+        "</g>",
+        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="14" fill="none" stroke="{PAL["border"]}" stroke-width="1"/>',
+        '<g>',
+        f'<circle cx="46" cy="31" r="7.5" fill="{PAL["status-live"]}" opacity="0.20"/>',
+        f'<circle cx="46" cy="31" r="3.5" fill="{PAL["status-live"]}"/>',
+        f'<text x="60" y="35" font-family="{MONO_FONT}" font-size="11" font-weight="600" letter-spacing="0.08em" fill="{PAL["on-surface-muted"]}">{esc(CTX["eyebrow"])}</text>',
+        f'<text x="{pad}" y="68" font-family="{UI_FONT}" font-size="22" font-weight="700" letter-spacing="-0.01em" fill="{PAL["on-surface"]}">{esc(CTX["header_title"])}</text>',
+        '</g>',
+        build_chart(pad, header_h, inner, chart_h, mondays, series, total, args.lang),
+        build_stats(pad, header_h + chart_h + gap, left_w, cards_h, stats, args.username),
+        build_langs(pad + left_w + gap, header_h + chart_h + gap, right_w, cards_h, stats["langs"]),
         "</svg>",
     ]
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
         fh.write("".join(svg))
-    print(f"wrote {args.out}: {len(series)} weeks, {total} contributions, "
-          f"{fmt_int(stats['stars'])} stars, {len(stats['langs'])} languages")
+    print(
+        f"wrote {args.out} ({THEME}/{args.lang}): {len(series)} weeks, {total} contributions, "
+        f"{fmt_int(stats['stars'])} stars, {len(stats['langs'])} languages"
+    )
     return 0
 
 
@@ -433,6 +575,5 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except (urllib.error.URLError, RuntimeError, TimeoutError, KeyError, ValueError) as exc:
-        # Keep the previously committed SVG rather than publishing an empty card.
         print(f"error: data unavailable, previous image kept ({exc})", file=sys.stderr)
         sys.exit(1)
