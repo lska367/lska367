@@ -16,7 +16,7 @@ omitted:
 
 Core principles:
 
-1. **Calm, zero glare** — No dot grids, no radial neon glows, no rainbow gradient rails, and no stacked boxes inside boxes.
+1. **Calm, zero glare** — No neon glows, no dense dot grids, no rainbow gradient rails, and no stacked boxes inside boxes; only whisper-soft architectural texture adds depth.
 2. **Native `920px` 1:1 legibility** — Sized directly to GitHub's README column so every pixel renders near 1:1 (`36px` name, `30px` KPIs, `15px` bullets, minimum `13px` labels).
 3. **One unified canvas** — Identity, flagship engineering works (`StarLab` and `volta-t2iopt`), background, and core stack live inside a single cohesive sheet, separated only by quiet `1px` horizontal rules.
 4. **Single accent discipline** — Only one calm steel-blue (`#60A5FA` dark / `#2563EB` light) highlights section indices and key outcome metrics.
@@ -32,6 +32,7 @@ colors:
   error: "#F87171"
   dark:
     canvas: "#11151C"
+    canvas-to: "#141B27"
     surface-subtle: "#161C26"
     border: "#232B38"
     on-surface: "#F1F5F9"
@@ -39,8 +40,11 @@ colors:
     on-surface-muted: "#8B98AC"
     accent: "#60A5FA"
     accent-subtle: "#1A273D"
+    glow: "#3B82F6"
+    glow-secondary: "#6366F1"
   light:
     canvas: "#FFFFFF"
+    canvas-to: "#F4F7FC"
     surface-subtle: "#F8FAFC"
     border: "#E2E8F0"
     on-surface: "#0F172A"
@@ -48,10 +52,12 @@ colors:
     on-surface-muted: "#64748B"
     accent: "#2563EB"
     accent-subtle: "#EFF6FF"
+    glow: "#3B82F6"
+    glow-secondary: "#6366F1"
 ```
 
-- **Accent restraint**: Use `dark.accent` / `light.accent` sparingly for section indices (`01`/`02`), standout KPI numerals, bullet markers, and the contribution curve.
-- **No decorative gradients**: Keep backgrounds flat (`canvas`) with subtle `1px` hairlines (`border`).
+- **Accent restraint**: Use `dark.accent` / `light.accent` sparingly for section indices (`01`/`02`), standout KPI numerals, bullet markers, subtle architectural arcs, and the contribution curve.
+- **Architectural glass backdrop**: Pair a whisper-soft vertical gradient (`canvas` → `canvas-to`) with faint drafting geometry and ultra-diffuse ambient light — calm and glare-free, never neon.
 
 ## Typography
 
@@ -123,10 +129,14 @@ spacing:
 
 ## Elevation & Depth
 
-Completely flat editorial surface:
+**Architectural Glass Surface** — calm material depth without glare or drop shadows:
 
-- **Outer sheet**: Flat `canvas` fill enclosed by a `1px` `border` rectangle (`rx = 16`).
-- **Internal separation**: `1px` horizontal and vertical `border` hairlines only — zero nested card borders, zero drop shadows, zero dot grids, zero ambient glows.
+- **Outer sheet**: Soft vertical gradient (`canvas` → `canvas-to`) enclosed by a crisp `1px` `border` rectangle (`rx = 16`), clipped cleanly inside `rx = 16`.
+- **Top specular rim**: Whisper-thin `1.5px` top edge highlight (`transparent → accent @ 0.45 → transparent`) suggesting precision-milled glass.
+- **Drafting geometry**: Faint `48×48` architectural grid (`border` at low opacity) plus delicate concentric wireframe arcs in the profile canvas upper-right header (`accent` at `~0.07–0.08` opacity).
+- **Diffuse ambient light**: Two ultra-soft radial lights (`glow` / `glow-secondary`, `0.08–0.11` dark / `0.05–0.08` light) lifting the slate surface without hot spots.
+- **Recessed KPI strip**: Soft tonal band (`surface-subtle`, `rx = 10`) with 3 faint vertical hairline dividers anchoring each project's 4-KPI row.
+- **Internal separation**: `1px` horizontal and vertical `border` hairlines only — zero drop shadows and zero nested card walls.
 
 ## Shapes
 
@@ -152,7 +162,7 @@ GitHub READMEs strip CSS animations and JavaScript; motion tokens are omitted. I
 - **No micro-label clutter**: Skip uppercase eyebrow labels, repeated summaries, badge walls, and filler sentences between sections.
 - **3-second clarity**: Each project shows 4 bold metrics + 3 crisp outcome-first lines at `15px`.
 - **Single source of facts**: State every project, experience, degree, and stack item once inside the unified canvas.
-- **Quiet link bar**: Place one centered row of plain Markdown links between the profile canvas and the activity panel.
+- **Bottom colophon only**: No link bar sits between the profile canvas and the activity panel; external links live discreetly in the single bottom `<sub>` colophon.
 - **Public sanitization**: Never expose private IPv4 addresses, cloud resource IDs, staging domains, or credentials.
 
 ## Components
@@ -189,6 +199,6 @@ Canonical sources and generated assets:
 - **Do** design SVGs at native `920px` width so fonts render near 1:1 on GitHub.
 - **Do** keep all SVG text at `13px` or larger.
 - **Do** separate internal bands with whitespace and `1px` hairlines instead of nested boxes.
-- **Don't** add dot-matrix grids, radial glows, neon borders, or rainbow badge rows.
+- **Don't** add loud neon glows, dense dot-matrix grids, rainbow badge rows, or heavy drop shadows.
 - **Don't** duplicate headings or add micro-text filler between sections.
 - **Don't** expose internal IPs, cloud resource IDs, staging domains, or credentials.

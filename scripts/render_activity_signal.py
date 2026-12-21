@@ -43,14 +43,16 @@ FALLBACK_COLORS = ["#8b949e", "#60a5fa", "#94a3b8", "#64748b", "#cbd5e1"]
 
 DEFAULT_THEMES = {
     "dark": {
-        "canvas": "#11151C", "surface-subtle": "#161C26", "border": "#232B38",
-        "on-surface": "#F1F5F9", "on-surface-secondary": "#CBD5E1",
+        "canvas": "#11151C", "canvas-to": "#141B27", "surface-subtle": "#161C26",
+        "border": "#232B38", "on-surface": "#F1F5F9", "on-surface-secondary": "#CBD5E1",
         "on-surface-muted": "#8B98AC", "accent": "#60A5FA", "accent-subtle": "#1A273D",
+        "glow": "#3B82F6", "glow-secondary": "#6366F1",
     },
     "light": {
-        "canvas": "#FFFFFF", "surface-subtle": "#F8FAFC", "border": "#E2E8F0",
-        "on-surface": "#0F172A", "on-surface-secondary": "#334155",
+        "canvas": "#FFFFFF", "canvas-to": "#F4F7FC", "surface-subtle": "#F8FAFC",
+        "border": "#E2E8F0", "on-surface": "#0F172A", "on-surface-secondary": "#334155",
         "on-surface-muted": "#64748B", "accent": "#2563EB", "accent-subtle": "#EFF6FF",
+        "glow": "#3B82F6", "glow-secondary": "#6366F1",
     },
 }
 
@@ -287,14 +289,48 @@ def main() -> int:
     PAD = 44
     months = MONTHS_ZH if args.lang == "zh" else MONTHS_EN
     area_op = "0.18" if THEME == "dark" else "0.12"
+    grid_op = "0.22" if THEME == "dark" else "0.32"
+    glow1_op = "0.09" if THEME == "dark" else "0.07"
+    glow2_op = "0.07" if THEME == "dark" else "0.05"
+    uid = f"{THEME}-{args.lang}"
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="GitHub Activity">',
-        f'<defs><linearGradient id="area-{THEME}" x1="0" y1="0" x2="0" y2="1">'
+        f'<defs>'
+        f'<clipPath id="act-clip-{uid}"><rect x="0" y="0" width="{W}" height="{H}" rx="16"/></clipPath>'
+        f'<linearGradient id="act-bg-{uid}" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0%" stop-color="{PAL["canvas"]}"/>'
+        f'<stop offset="100%" stop-color="{PAL["canvas-to"]}"/>'
+        f'</linearGradient>'
+        f'<linearGradient id="act-rim-{uid}" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0%" stop-color="{PAL["accent"]}" stop-opacity="0"/>'
+        f'<stop offset="50%" stop-color="{PAL["accent"]}" stop-opacity="0.45"/>'
+        f'<stop offset="100%" stop-color="{PAL["accent"]}" stop-opacity="0"/>'
+        f'</linearGradient>'
+        f'<pattern id="act-grid-{uid}" width="48" height="48" patternUnits="userSpaceOnUse">'
+        f'<path d="M 48 0 L 0 0 0 48" fill="none" stroke="{PAL["border"]}" stroke-width="0.7" opacity="{grid_op}"/>'
+        f'</pattern>'
+        f'<radialGradient id="act-glow1-{uid}" cx="{W - 100}" cy="40" r="320" gradientUnits="userSpaceOnUse">'
+        f'<stop offset="0%" stop-color="{PAL["glow"]}" stop-opacity="{glow1_op}"/>'
+        f'<stop offset="100%" stop-color="{PAL["glow"]}" stop-opacity="0"/>'
+        f'</radialGradient>'
+        f'<radialGradient id="act-glow2-{uid}" cx="120" cy="{H - 30}" r="280" gradientUnits="userSpaceOnUse">'
+        f'<stop offset="0%" stop-color="{PAL["glow-secondary"]}" stop-opacity="{glow2_op}"/>'
+        f'<stop offset="100%" stop-color="{PAL["glow-secondary"]}" stop-opacity="0"/>'
+        f'</radialGradient>'
+        f'<linearGradient id="area-{uid}" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0%" stop-color="{PAL["accent"]}" stop-opacity="{area_op}"/>'
         f'<stop offset="100%" stop-color="{PAL["accent"]}" stop-opacity="0"/>'
-        f'</linearGradient></defs>',
-        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="16" fill="{PAL["canvas"]}" stroke="{PAL["border"]}" stroke-width="1"/>',
+        f'</linearGradient>'
+        f'</defs>',
+        f'<g clip-path="url(#act-clip-{uid})">'
+        f'<rect x="0" y="0" width="{W}" height="{H}" fill="url(#act-bg-{uid})"/>'
+        f'<rect x="0" y="0" width="{W}" height="{H}" fill="url(#act-grid-{uid})"/>'
+        f'<circle cx="{W - 100}" cy="40" r="320" fill="url(#act-glow1-{uid})"/>'
+        f'<circle cx="120" cy="{H - 30}" r="280" fill="url(#act-glow2-{uid})"/>'
+        f'<line x1="16" y1="1.2" x2="{W - 16}" y2="1.2" stroke="url(#act-rim-{uid})" stroke-width="1.5"/>'
+        f'</g>',
+        f'<rect x="0.5" y="0.5" width="{W - 1}" height="{H - 1}" rx="16" fill="none" stroke="{PAL["border"]}" stroke-width="1"/>',
         # Header
         f'<text x="{PAD}" y="48" font-family="{UI_FONT}" font-size="20" font-weight="700" fill="{PAL["on-surface"]}">{esc(CTX["title"])}</text>',
         f'<text x="{PAD + (138 if args.lang == "zh" else 160)}" y="47" font-family="{UI_FONT}" font-size="14" fill="{PAL["on-surface-muted"]}">{esc(CTX["sub"].format(n=fmt_int(total)))}</text>',
@@ -321,7 +357,7 @@ def main() -> int:
         )
 
     pts = " ".join(f"{px(i):.1f},{py(v):.1f}" for i, v in enumerate(series))
-    parts.append(f'<path d="M {pl},{pb} L {" L ".join(pts.split())} L {pr},{pb} Z" fill="url(#area-{THEME})"/>')
+    parts.append(f'<path d="M {pl},{pb} L {" L ".join(pts.split())} L {pr},{pb} Z" fill="url(#area-{uid})"/>')
     parts.append(f'<polyline points="{pts}" fill="none" stroke="{PAL["accent"]}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>')
     if series:
         max_v = max(series)
